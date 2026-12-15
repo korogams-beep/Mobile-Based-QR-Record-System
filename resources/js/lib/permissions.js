@@ -14,6 +14,8 @@ export const PERMISSIONS = {
   'reviews.manage':       ['admin'],
   'analytics.view':       ['admin'],
   'reports.export':       ['admin'],
+  'staff.manage':         ['admin'],
+  'assistance.view':      ['admin'],
 }
 
 export function useAuth() {

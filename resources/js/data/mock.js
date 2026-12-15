@@ -251,3 +251,64 @@ export const analytics = {
     { month: 'Aug', amount: 0 },
   ],
 }
+
+// Staff accounts (for Admin/StaffIndex & Admin/StaffForm)
+export const staffAccounts = [
+  {
+    id: 1,
+    name: 'Ana Dizon',
+    email: 'ana.dizon@example.com',
+    role: 'staff',
+    status: 'active',
+  },
+  {
+    id: 2,
+    name: 'Paolo Ramos',
+    email: 'paolo.ramos@example.com',
+    role: 'staff',
+    status: 'active',
+  },
+  {
+    id: 3,
+    name: 'Grace Mercado',
+    email: 'grace.mercado@example.com',
+    role: 'staff',
+    status: 'disabled',
+  },
+]
+
+// Assistance & repeat-claim log (for Admin/AssistanceLog)
+export const assistanceLogEntries = [
+  {
+    id: 1,
+    beneficiary_name: 'Carla Bautista',
+    status: 'repeat_claim',
+    details: 'DSWD SLP · blocked at scan · 2026-12-12 · 2 of 2 claims used',
+    logged_by: 'Ana Dizon',
+    amount: null,
+  },
+  {
+    id: 2,
+    beneficiary_name: 'Maria Santos',
+    status: 'released',
+    details: 'DOLE TUPAD · Cash · 2026-12-14',
+    logged_by: 'Paolo Ramos',
+    amount: 5000,
+  },
+  {
+    id: 3,
+    beneficiary_name: 'Lorna Reyes',
+    status: 'released',
+    details: 'Kabuhayan Grant · Livelihood Kit · 2026-12-10',
+    logged_by: 'Ana Dizon',
+    amount: 8000,
+  },
+  {
+    id: 4,
+    beneficiary_name: 'Nelia Villanueva',
+    status: 'unverified',
+    details: 'Kabuhayan Grant · blocked at scan · 2026-12-09',
+    logged_by: 'Paolo Ramos',
+    amount: null,
+  },
+]

@@ -3,8 +3,9 @@ import { router } from '@inertiajs/react'
 import MobileLayout from '../../Layouts/MobileLayout'
 import Card from '../../Components/ui/Card'
 import Button from '../../Components/ui/Button'
+import Input from '../../Components/ui/Input'
 import QrScanner from '../../Components/QrScanner'
-import { QrCode, Zap } from 'lucide-react'
+import { QrCode, Zap, AlertCircle } from 'lucide-react'
 
 // Token that triggers Warning state for testing
 const SIMULATE_TOKENS = [
@@ -15,6 +16,9 @@ const SIMULATE_TOKENS = [
 
 export default function Scan() {
   const [scanning, setScanning] = useState(false)
+  const [cameraBlocked, setCameraBlocked] = useState(false)
+  const [manualCode, setManualCode] = useState('')
+  const [manualError, setManualError] = useState('')
 
   const handleResult = useCallback((text) => {
     // Extract token from URL or use raw text
@@ -27,27 +31,90 @@ export default function Scan() {
     router.visit(`/lookup/${token}`)
   }, [])
 
+  function handleOpenCamera() {
+    if (typeof window !== 'undefined' && !window.isSecureContext && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+      setCameraBlocked(true)
+      setScanning(false)
+      return
+    }
+    setCameraBlocked(false)
+    setScanning(true)
+  }
+
+  function handleManualLookup(e) {
+    e.preventDefault()
+    const trimmed = manualCode.trim()
+    if (!trimmed) {
+      setManualError('Enter a lookup code or QR token.')
+      return
+    }
+    setManualError('')
+    handleResult(trimmed)
+  }
+
   return (
     <MobileLayout title="Scan QR Code">
       <div className="p-4 flex flex-col gap-5">
-        <Card className="p-5 flex flex-col gap-4">
-          <div className="flex flex-col items-center gap-2">
-            <QrCode size={40} className="text-brand" />
-            <p className="text-brand-dark font-semibold">Point camera at the QR code</p>
-            <p className="text-xs text-gray-500 text-center">
-              Camera requires HTTPS. Use a tunnel for testing on a real phone.
+        {cameraBlocked ? (
+          <Card className="p-5 flex flex-col items-center gap-3 text-center">
+            <AlertCircle size={40} className="text-brand" />
+            <p className="text-base font-bold text-brand-dark">Camera access is blocked</p>
+            <p className="text-[13px] text-gray-500">
+              Allow camera permission for this site in your browser settings, and make sure the page is opened over HTTPS.
             </p>
-          </div>
-
-          {!scanning ? (
-            <Button size="lg" onClick={() => setScanning(true)}>
-              Open Camera
+            <Button size="lg" onClick={handleOpenCamera}>
+              Try Again
             </Button>
-          ) : (
-            <div className="rounded-xl overflow-hidden">
-              <QrScanner onResult={handleResult} />
+          </Card>
+        ) : (
+          <Card className="p-5 flex flex-col gap-4">
+            <div className="flex flex-col items-center gap-2">
+              <QrCode size={40} className="text-brand" />
+              <p className="text-brand-dark font-semibold">Point camera at the QR code</p>
+              <p className="text-xs text-gray-500 text-center">
+                Camera requires HTTPS. Use a tunnel for testing on a real phone.
+              </p>
             </div>
-          )}
+
+            {!scanning ? (
+              <div className="flex flex-col gap-2">
+                <Button size="lg" onClick={handleOpenCamera}>
+                  Open Camera
+                </Button>
+                <button
+                  type="button"
+                  onClick={() => setCameraBlocked(true)}
+                  className="text-xs text-gray-500 hover:text-brand underline py-1"
+                >
+                  Preview camera blocked state
+                </button>
+              </div>
+            ) : (
+              <div className="rounded-xl overflow-hidden">
+                <QrScanner onResult={handleResult} />
+              </div>
+            )}
+          </Card>
+        )}
+
+        {/* Manual lookup fallback */}
+        <Card className="p-4 flex flex-col gap-3">
+          <p className="text-sm font-semibold text-brand-dark">Enter code manually</p>
+          <form onSubmit={handleManualLookup} className="flex flex-col gap-3">
+            <Input
+              label="Lookup code"
+              placeholder="Paste or type the code under the QR"
+              value={manualCode}
+              onChange={(e) => {
+                setManualCode(e.target.value)
+                if (manualError) setManualError('')
+              }}
+              error={manualError}
+            />
+            <Button type="submit" variant="secondary" size="sm" className="w-full">
+              Look Up
+            </Button>
+          </form>
         </Card>
 
         {/* Simulate scan for testing without QR */}
