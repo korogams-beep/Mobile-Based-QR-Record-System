@@ -5,29 +5,78 @@ import Button from '../../Components/ui/Button'
 import Toast from '../../Components/ui/Toast'
 import { beneficiaries } from '../../data/mock'
 
+const MAX_FILE_BYTES = 5 * 1024 * 1024
+
 export default function RequirementsUpload({ id }) {
   const beneficiary = beneficiaries.find((b) => b.id === Number(id)) ?? beneficiaries[0]
 
   const [previews, setPreviews] = useState({})
+  const [fileNames, setFileNames] = useState({})
+  const [errors, setErrors] = useState({})
   const [toast, setToast] = useState(null)
 
   function handleFileChange(docId) {
     return (e) => {
       const file = e.target.files[0]
       if (!file) return
-      const url = URL.createObjectURL(file)
-      setPreviews((prev) => ({ ...prev, [docId]: url }))
+
+      const isImage = file.type.startsWith('image/')
+      const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
+
+      if (!isImage && !isPdf) {
+        setErrors((prev) => ({
+          ...prev,
+          [docId]: 'Unsupported file type. Use an image or PDF.',
+        }))
+        setPreviews((prev) => {
+          const next = { ...prev }
+          delete next[docId]
+          return next
+        })
+        e.target.value = ''
+        return
+      }
+
+      if (file.size > MAX_FILE_BYTES) {
+        setErrors((prev) => ({
+          ...prev,
+          [docId]: 'File is larger than 5 MB. Retake the photo or choose a smaller file.',
+        }))
+        setPreviews((prev) => {
+          const next = { ...prev }
+          delete next[docId]
+          return next
+        })
+        e.target.value = ''
+        return
+      }
+
+      setErrors((prev) => {
+        const next = { ...prev }
+        delete next[docId]
+        return next
+      })
+      setFileNames((prev) => ({ ...prev, [docId]: file.name }))
+      setPreviews((prev) => ({
+        ...prev,
+        [docId]: isPdf ? 'pdf' : URL.createObjectURL(file),
+      }))
     }
   }
 
   function handleSubmit(e) {
     e.preventDefault()
+    if (Object.keys(errors).length > 0) {
+      setToast({ message: 'Please fix the highlighted file errors first.', type: 'error' })
+      return
+    }
     if (Object.keys(previews).length === 0) {
       setToast({ message: 'Please select at least one document.', type: 'error' })
       return
     }
     setToast({ message: 'Documents uploaded! Awaiting review.', type: 'success' })
     setPreviews({})
+    setFileNames({})
   }
 
   return (
@@ -47,6 +96,8 @@ export default function RequirementsUpload({ id }) {
             key={doc.id}
             doc={doc}
             preview={previews[doc.id]}
+            fileName={fileNames[doc.id]}
+            error={errors[doc.id]}
             onFileChange={handleFileChange(doc.id)}
           />
         ))}

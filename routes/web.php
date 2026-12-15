@@ -38,4 +38,8 @@ Route::middleware('role:admin')->group(function () {
     Route::get('/admin/reviews/{id}', fn ($id) => Inertia::render('Admin/ReviewShow', ['id' => $id]))->whereNumber('id');
     Route::get('/admin/analytics', fn () => Inertia::render('Admin/Analytics'));
     Route::get('/admin/reports', fn () => Inertia::render('Admin/Reports'));
+    Route::get('/admin/staff', fn () => Inertia::render('Admin/StaffIndex'));
+    Route::get('/admin/staff/create', fn () => Inertia::render('Admin/StaffForm'));
+    Route::get('/admin/staff/{id}/edit', fn ($id) => Inertia::render('Admin/StaffForm', ['id' => $id]))->whereNumber('id');
+    Route::get('/admin/assistance', fn () => Inertia::render('Admin/AssistanceLog'));
 });

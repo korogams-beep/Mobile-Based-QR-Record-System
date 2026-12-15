@@ -6,7 +6,7 @@ import Button from '../Components/ui/Button'
 import Can from '../Components/Can'
 import { beneficiaries, analytics } from '../data/mock'
 import { useAuth } from '../lib/permissions'
-import { Users, CheckCircle, Clock, DollarSign, UserPlus, QrCode, ClipboardCheck } from 'lucide-react'
+import { Users, CheckCircle, Clock, DollarSign, UserPlus, QrCode, ClipboardCheck, UserCog } from 'lucide-react'
 
 export default function Dashboard() {
   const recent = beneficiaries.slice(0, 3)
@@ -66,6 +66,20 @@ export default function Dashboard() {
                 </p>
               </div>
               <span className="text-lg font-bold text-gold">{pendingReview}</span>
+            </div>
+          </Link>
+        </Can>
+
+        {/* Admin-only: manage staff link */}
+        <Can permission="staff.manage">
+          <Link href="/admin/staff">
+            <div className="flex items-center gap-3 bg-white border border-gray-200 rounded-2xl px-4 py-3 hover:border-brand-bright transition-colors">
+              <UserCog size={20} className="text-brand shrink-0" />
+              <div className="flex-1">
+                <p className="text-sm font-semibold text-brand-dark">Staff Accounts</p>
+                <p className="text-xs text-gray-500">Manage Field Staff access and accounts</p>
+              </div>
+              <span className="text-xs font-semibold text-brand">Manage staff</span>
             </div>
           </Link>
         </Can>

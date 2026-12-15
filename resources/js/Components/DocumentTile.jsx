@@ -1,4 +1,4 @@
-import { FileText, Image as ImageIcon } from 'lucide-react'
+import { FileText, Image as ImageIcon, AlertCircle } from 'lucide-react'
 import Card from './ui/Card'
 import StatusBadge from './StatusBadge'
 
@@ -8,7 +8,7 @@ const typeLabels = {
   application_form:  'Application Form',
 }
 
-export default function DocumentTile({ doc, preview, onFileChange }) {
+export default function DocumentTile({ doc, preview, fileName, error, onFileChange }) {
   const { type, status, remarks, file_url } = doc
 
   return (
@@ -22,8 +22,17 @@ export default function DocumentTile({ doc, preview, onFileChange }) {
       </div>
 
       {/* Preview area */}
-      <div className="w-full h-32 rounded-xl bg-surface border border-dashed border-rose-200 flex items-center justify-center overflow-hidden">
-        {preview ? (
+      <div
+        className={`w-full h-32 rounded-xl bg-surface border border-dashed flex items-center justify-center overflow-hidden ${
+          error ? 'border-brand-bright' : 'border-rose-200'
+        }`}
+      >
+        {preview === 'pdf' ? (
+          <div className="flex flex-col items-center gap-1 px-3 text-center">
+            <FileText size={28} className="text-brand" />
+            <span className="text-xs font-medium text-brand-dark truncate max-w-full">{fileName}</span>
+          </div>
+        ) : preview ? (
           <img src={preview} alt="preview" className="h-full w-full object-cover rounded-xl" />
         ) : file_url ? (
           <img src={file_url} alt="document" className="h-full w-full object-cover rounded-xl" />
@@ -31,6 +40,14 @@ export default function DocumentTile({ doc, preview, onFileChange }) {
           <ImageIcon size={32} className="text-rose-200" />
         )}
       </div>
+
+      {/* Inline file validation error */}
+      {error && (
+        <div className="bg-brand-tint border border-brand-bright rounded-lg px-3 py-2 flex items-center gap-2">
+          <AlertCircle size={16} className="text-brand shrink-0" />
+          <p className="text-xs font-medium text-brand-dark">{error}</p>
+        </div>
+      )}
 
       {/* Remarks banner — danger fill for rejected/incomplete notes */}
       {remarks && (
@@ -45,7 +62,7 @@ export default function DocumentTile({ doc, preview, onFileChange }) {
           {status === 'verified' ? 'Replace' : 'Upload / Capture'}
           <input
             type="file"
-            accept="image/*"
+            accept="image/*,application/pdf"
             capture="environment"
             className="sr-only"
             onChange={onFileChange}
