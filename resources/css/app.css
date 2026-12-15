@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand-dark:   #5C0F14;
+  --color-brand:        #9B1C23;
+  --color-brand-bright: #C8323A;
+  --color-brand-tint:   #FBE4E4;
+  --color-gold:         #D9A441;
+  --color-danger:       #5C0F14;
+  --color-surface:      #FFF8F6;
+  --color-ink:          #2A1215;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  padding-bottom: env(safe-area-inset-bottom);
+}
