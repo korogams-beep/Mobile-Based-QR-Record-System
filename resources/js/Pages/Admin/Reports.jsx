@@ -111,7 +111,11 @@ export default function Reports() {
   return (
     <Can permission="reports.export">
       <MobileLayout title="Export Report" showBack backHref="/admin/analytics">
-        <div className="p-4 flex flex-col gap-4 pb-10">
+        {/* Desktop: 2-column (options left, preview/result right). Phone: 1-column */}
+        <div className="py-4 grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+
+          {/* ── Left column: options ──────────────────────────────────── */}
+          <div className="flex flex-col gap-4">
 
           {/* ── 1. Report type ─────────────────────────────────────────── */}
           <Card className="p-4 flex flex-col gap-3">
@@ -219,13 +223,7 @@ export default function Reports() {
             </div>
           </Card>
 
-          {/* ── 4. Preview line ────────────────────────────────────────── */}
-          <div className="flex items-center gap-2 px-1">
-            <ChevronDown size={14} className="text-brand shrink-0" />
-            <p className="text-xs text-gray-500 italic">{previewLine}</p>
-          </div>
-
-          {/* ── 5. Export button ───────────────────────────────────────── */}
+          {/* ── 5b. Result: file rows ──────────────────────────────────── */}
           <Button
             size="lg"
             className="gap-2"
@@ -244,8 +242,15 @@ export default function Reports() {
               </>
             )}
           </Button>
+          </div>{/* end left column */}
 
-          {/* ── 5b. Result: file rows ──────────────────────────────────── */}
+          {/* ── Right column: preview line + result ──────────────────── */}
+          <div className="flex flex-col gap-4">
+            {/* Preview line */}
+            <div className="flex items-center gap-2 px-1">
+              <ChevronDown size={14} className="text-brand shrink-0" />
+              <p className="text-xs text-gray-500 italic">{previewLine}</p>
+            </div>
           {isDone && resultFiles.length > 0 && (
             <Card className="p-4 flex flex-col gap-3">
               <div className="flex items-center gap-2">
@@ -295,7 +300,8 @@ export default function Reports() {
             </Card>
           )}
 
-        </div>
+          </div>{/* end right column */}
+        </div>{/* end grid */}
       </MobileLayout>
     </Can>
   )

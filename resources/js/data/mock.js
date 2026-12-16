@@ -207,8 +207,17 @@ export function getEligibility(beneficiary) {
 export function getScanResult(token) {
   const beneficiary = beneficiaryByToken[token]
   if (!beneficiary) return null
+  const program = programs.find((p) => p.name === beneficiary.program)
   const { eligible, reason, claimsThisYear } = getEligibility(beneficiary)
-  return { beneficiary, eligibility: { eligible, reason, claimsThisYear } }
+  return {
+    beneficiary,
+    eligibility: {
+      eligible,
+      reason,
+      claimsThisYear,
+      maxClaimsPerYear: program?.max_claims_per_year ?? 1,
+    },
+  }
 }
 
 // Analytics data

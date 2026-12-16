@@ -1,20 +1,33 @@
-export default function Input({ label, error, className = '', ...props }) {
+let _id = 0
+function uid(prefix) { return `${prefix}-${++_id}` }
+
+export default function Input({ label, error, id: externalId, className = '', ...props }) {
+  const inputId = externalId ?? uid('input')
   return (
     <div className="flex flex-col gap-1">
       {label && (
-        <label className="text-sm font-medium text-brand-dark">
+        <label htmlFor={inputId} className="text-sm font-medium text-brand-dark">
           {label}
         </label>
       )}
       <input
-        className={`w-full rounded-xl border px-4 py-2.5 text-base bg-white focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent min-h-[44px] transition-colors
+        id={inputId}
+        aria-invalid={!!error}
+        aria-describedby={error ? `${inputId}-err` : undefined}
+        className={`w-full rounded-xl border px-4 py-2.5 text-base bg-white
+          focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus:border-transparent
+          min-h-[44px] transition-colors
           ${error
-            ? 'border-danger focus:ring-danger'
+            ? 'border-danger focus-visible:ring-danger'
             : 'border-gray-300 hover:border-brand-bright'
           } ${className}`}
         {...props}
       />
-      {error && <p className="text-sm text-danger">{error}</p>}
+      {error && (
+        <p id={`${inputId}-err`} role="alert" className="text-sm text-danger">
+          {error}
+        </p>
+      )}
     </div>
   )
 }

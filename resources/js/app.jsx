@@ -11,3 +11,12 @@ createInertiaApp({
     createRoot(el).render(<App {...props} />)
   },
 })
+
+// Register service worker for PWA shell caching
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // SW registration is optional — fail silently in dev
+    })
+  })
+}

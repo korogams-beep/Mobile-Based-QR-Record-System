@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9B1C23">
+  <title>No connection — Livelihood QR</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      background: #FFF8F6;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px;
+      color: #2A1215;
+    }
+    .icon {
+      width: 64px; height: 64px;
+      background: #9B1C23;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    h1 { font-size: 1.25rem; font-weight: 700; color: #5C0F14; text-align: center; }
+    p  { font-size: 0.875rem; color: #6B7280; text-align: center; max-width: 320px; line-height: 1.6; }
+    a  {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 12px 28px;
+      background: #9B1C23;
+      color: white;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+    }
+    a:hover { background: #5C0F14; }
+  </style>
+</head>
+<body>
+  <div class="icon">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+      <rect x="3" y="14" width="7" height="7" rx="1"/>
+      <circle cx="17.5" cy="17.5" r="2.5"/>
+    </svg>
+  </div>
+  <h1>No internet connection</h1>
+  <p>Livelihood QR needs internet to load pages. Connect to Wi-Fi or mobile data and try again.</p>
+  <a href="/">Try again</a>
+</body>
+</html>
