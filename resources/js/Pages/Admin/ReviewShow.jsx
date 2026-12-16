@@ -78,13 +78,17 @@ export default function ReviewShow({ id }) {
               onChange={(e) => setRemarks((prev) => ({ ...prev, [doc.id]: e.target.value }))}
             />
 
-            {/* Action buttons */}
+            {/* Action buttons — left-border tint shows outcome at a glance before pressing */}
             <div className="flex gap-2">
               <Button
                 type="button"
                 size="sm"
                 variant={docStatuses[doc.id] === 'verified' ? 'primary' : 'secondary'}
-                className="flex-1 gap-1"
+                className={`flex-1 gap-1 border-l-4 ${
+                  docStatuses[doc.id] === 'verified'
+                    ? 'border-l-green-600'
+                    : 'border-l-green-300'
+                }`}
                 onClick={() => { setDocStatus(doc.id, 'verified'); handleSaveDoc(doc.id) }}
               >
                 <CheckCircle size={14} />
@@ -94,7 +98,11 @@ export default function ReviewShow({ id }) {
                 type="button"
                 size="sm"
                 variant={docStatuses[doc.id] === 'incomplete' ? 'gold' : 'secondary'}
-                className="flex-1 gap-1"
+                className={`flex-1 gap-1 border-l-4 ${
+                  docStatuses[doc.id] === 'incomplete'
+                    ? 'border-l-amber-500'
+                    : 'border-l-amber-300'
+                }`}
                 onClick={() => { setDocStatus(doc.id, 'incomplete'); handleSaveDoc(doc.id) }}
               >
                 <AlertCircle size={14} />
@@ -104,7 +112,11 @@ export default function ReviewShow({ id }) {
                 type="button"
                 size="sm"
                 variant={docStatuses[doc.id] === 'rejected' ? 'danger' : 'secondary'}
-                className="flex-1 gap-1"
+                className={`flex-1 gap-1 border-l-4 ${
+                  docStatuses[doc.id] === 'rejected'
+                    ? 'border-l-brand-dark'
+                    : 'border-l-rose-300'
+                }`}
                 onClick={() => { setDocStatus(doc.id, 'rejected'); handleSaveDoc(doc.id) }}
               >
                 <XCircle size={14} />

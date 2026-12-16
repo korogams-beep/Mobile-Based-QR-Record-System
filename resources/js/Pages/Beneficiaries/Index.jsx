@@ -52,6 +52,7 @@ export default function BeneficiariesIndex() {
             <button
               key={s}
               onClick={() => setFilter(s)}
+              aria-pressed={filter === s}
               className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold capitalize transition-colors min-h-[36px] ${
                 filter === s
                   ? 'bg-brand text-white'
