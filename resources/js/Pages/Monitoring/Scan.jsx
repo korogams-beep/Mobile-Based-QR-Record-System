@@ -58,9 +58,9 @@ export default function Scan() {
         <div className="flex-1 flex flex-col gap-4 items-center">
           {cameraBlocked ? (
             <Card className="w-full max-w-md p-5 flex flex-col items-center gap-3 text-center">
-              <AlertCircle size={40} className="text-brand" />
-              <p className="text-base font-bold text-brand-dark">Camera access is blocked</p>
-              <p className="text-[13px] text-gray-500">
+              <AlertCircle size={40} className="text-brand-700" aria-hidden="true" />
+              <p className="text-base font-bold text-ink">Camera access is blocked</p>
+              <p className="text-sm text-ink-2">
                 Allow camera permission in your browser settings and open the page over HTTPS.
               </p>
               <Button size="lg" onClick={handleOpenCamera}>Try Again</Button>
@@ -68,9 +68,9 @@ export default function Scan() {
           ) : (
             <Card className="w-full max-w-md p-5 flex flex-col gap-4">
               <div className="flex flex-col items-center gap-2">
-                <QrCode size={40} className="text-brand" />
-                <p className="text-brand-dark font-semibold">Point camera at the QR code</p>
-                <p className="text-xs text-gray-500 text-center">
+                <QrCode size={40} className="text-brand-700" aria-hidden="true" />
+                <p className="text-ink font-semibold">Point camera at the QR code</p>
+                <p className="text-xs text-ink-2 text-center">
                   Camera requires HTTPS. Use a tunnel for testing on a real phone.
                 </p>
               </div>
@@ -80,7 +80,7 @@ export default function Scan() {
                   <button
                     type="button"
                     onClick={() => setCameraBlocked(true)}
-                    className="text-xs text-gray-500 hover:text-brand underline py-1"
+                    className="text-xs text-ink-2 hover:text-brand-700 underline py-1"
                   >
                     Preview camera-blocked state
                   </button>
@@ -116,10 +116,10 @@ export default function Scan() {
             <Card className="p-4 flex flex-col gap-3">
               <div className="flex items-center gap-2">
                 <Zap size={16} className="text-gold" />
-                <p className="text-sm font-semibold text-brand-dark">Simulate Scan</p>
-                <span className="ml-auto text-[10px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded font-semibold">DEV ONLY</span>
+                <p className="text-sm font-semibold text-ink">Simulate Scan</p>
+                <span className="ml-auto text-[10px] bg-[#FBEFD9] text-[#B45309] px-1.5 py-0.5 rounded font-semibold">DEV ONLY</span>
               </div>
-              <p className="text-xs text-gray-500">Test both result states without a real QR code.</p>
+              <p className="text-xs text-ink-2">Test both result states without a real QR code.</p>
               <div className="flex flex-col gap-2">
                 {SIMULATE_TOKENS.map(({ label, token }) => (
                   <Button

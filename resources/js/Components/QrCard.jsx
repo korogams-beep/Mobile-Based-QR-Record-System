@@ -22,7 +22,7 @@ export default function QrCard({ token, name }) {
   return (
     <Card className="p-5 flex flex-col items-center gap-4">
       {/* White border keeps the QR scannable regardless of card background */}
-      <div className="p-3 bg-white rounded-xl border border-gray-100">
+      <div className="p-3 bg-white rounded-xl border border-[#E6DEDA]">
         <QRCodeSVG
           id="qr-svg"
           value={qrValue}
@@ -32,7 +32,7 @@ export default function QrCard({ token, name }) {
           fgColor="#000000"
         />
       </div>
-      <p className="text-sm font-semibold text-brand-dark text-center">{name}</p>
+      <p className="text-sm font-semibold text-ink text-center">{name}</p>
       <Button
         variant="ghost"
         size="sm"

@@ -90,7 +90,7 @@ export default function BeneficiaryCreate() {
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="w-full max-w-2xl bg-white rounded-2xl border border-rose-100 shadow-sm p-6 flex flex-col gap-4"
+          className="w-full max-w-2xl bg-white rounded-2xl border border-brand-200 shadow-sm p-6 flex flex-col gap-4"
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 

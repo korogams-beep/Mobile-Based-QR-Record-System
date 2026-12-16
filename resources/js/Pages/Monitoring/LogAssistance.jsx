@@ -52,10 +52,10 @@ export default function LogAssistance({ id }) {
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="w-full max-w-xl bg-white rounded-2xl border border-rose-100 shadow-sm p-6 flex flex-col gap-4"
+          className="w-full max-w-xl bg-white rounded-2xl border border-brand-200 shadow-sm p-6 flex flex-col gap-4"
         >
-          <p className="text-sm text-gray-500">
-            Logging for <span className="font-semibold text-brand-dark">{beneficiary.full_name}</span>.
+          <p className="text-sm text-ink-2">
+            Logging for <span className="font-semibold text-ink">{beneficiary.full_name}</span>.
           </p>
 
           <Select label="Program" value={form.program} onChange={set('program')}>

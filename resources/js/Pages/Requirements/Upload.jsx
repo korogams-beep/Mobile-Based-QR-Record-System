@@ -58,8 +58,8 @@ export default function RequirementsUpload({ id }) {
   return (
     <MobileLayout title="Upload Requirements" showBack backHref={`/beneficiaries/${beneficiary.id}`}>
       <form onSubmit={handleSubmit} className="py-4 flex flex-col gap-4">
-        <p className="text-sm text-gray-500">
-          For <span className="font-semibold text-brand-dark">{beneficiary.full_name}</span>.
+        <p className="text-sm text-ink-2">
+          For <span className="font-semibold text-ink">{beneficiary.full_name}</span>.
           Max 5 MB per file.
         </p>
 
