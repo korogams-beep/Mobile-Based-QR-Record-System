@@ -63,7 +63,7 @@ export default function StaffForm({ id = null }) {
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="w-full max-w-xl bg-white rounded-2xl border border-rose-100 shadow-[0_1px_3px_0_rgb(0_0_0/0.06)] p-6 flex flex-col gap-4"
+          className="w-full max-w-xl bg-white rounded-2xl border border-brand-200 shadow-[0_1px_3px_0_rgb(0_0_0/0.06)] p-6 flex flex-col gap-4"
         >
           <Input
             label="Full Name"
@@ -111,11 +111,11 @@ export default function StaffForm({ id = null }) {
             value={form.password}
             onChange={(e) => updateField('password', e.target.value)}
             error={errors.password}
-            autoComplete={isEdit ? 'new-password' : 'new-password'}
+            autoComplete="new-password"
           />
 
           {!isEdit && (
-            <p className="text-xs text-gray-500 -mt-2">
+            <p className="text-xs text-ink-2 -mt-2">
               Staff must change this password on first sign-in.
             </p>
           )}

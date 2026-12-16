@@ -1,29 +1,50 @@
 @import 'tailwindcss';
 
 @theme {
-  /* ── Brand palette ───────────────────────────────────────── */
-  --color-brand-dark:   #5C0F14;
-  --color-brand:        #9B1C23;
-  --color-brand-bright: #C8323A;
-  --color-brand-tint:   #FBE4E4;
-  --color-gold:         #D9A441;
-  --color-danger:       #5C0F14;
-  --color-surface:      #FFF8F6;
-  --color-ink:          #2A1215;
+  /* ── Brand red scale ─────────────────────────────────────── */
+  --color-brand-900: #4A0E14;   /* top bar, sidebar */
+  --color-brand-800: #6B1520;   /* pressed states */
+  --color-brand-700: #8C1C28;   /* primary buttons, links, active states */
+  --color-brand-600: #A62633;   /* hover on primary */
+  --color-brand-500: #C13A45;   /* small accents, chart highlights */
+  --color-brand-200: #E8C3C3;   /* borders on tinted areas */
+  --color-brand-100: #F6E1E0;   /* selected rows, subtle highlights */
+  --color-brand-50:  #FBF1F0;   /* very light tints */
 
-  /* ── Design tokens ───────────────────────────────────────── */
-  /* Radius */
-  --radius-card:    1rem;      /* 16px — cards */
-  --radius-input:   0.75rem;   /* 12px — inputs, buttons */
-  --radius-pill:    9999px;    /* chips, badges */
+  /* ── brand alias (single kept name: brand → brand-700) */
+  --color-brand: #8C1C28; /* → brand-700; used by focus-ring utilities */
 
-  /* Shadow — one level only, offset + soft blur */
+  /* ── Warm neutrals ───────────────────────────────────────── */
+  --color-surface:  #FAF8F6;   /* page background */
+  --color-card:     #FFFFFF;   /* card background */
+  --color-border:   #E6DEDA;   /* default border */
+  --color-ink:      #1F1A1A;   /* text primary */
+  --color-ink-2:    #5F5656;   /* text secondary */
+  --color-ink-3:    #9A908C;   /* text disabled / placeholder */
+
+  /* ── Status ──────────────────────────────────────────────── */
+  --color-success:      #1E7B4F;  /* verified, eligible, approved */
+  --color-success-bg:   #E6F2EB;
+  --color-warning:      #B45309;  /* pending */
+  --color-warning-bg:   #FBEFD9;
+  --color-neutral:      #5F5656;  /* incomplete */
+  --color-neutral-bg:   #EEEAE7;
+  --color-danger:       #B3261E;  /* rejected, warning */
+  --color-danger-bg:    #FBE7E5;
+
+  /* ── Keep old aliases resolving so scattered Tailwind classes still work ── */
+  --color-gold: #B45309; /* remapped gold → warning amber */
+
+  /* ── Radius ──────────────────────────────────────────────── */
+  --radius-card:  1rem;      /* 16px */
+  --radius-input: 0.75rem;   /* 12px */
+  --radius-pill:  9999px;
+
+  /* ── Shadow ──────────────────────────────────────────────── */
   --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.04);
-
-  /* Transition */
-  --transition-fast: 150ms ease;
 }
 
+/* ── Base ──────────────────────────────────────────────────── */
 body {
   background: var(--color-surface);
   color: var(--color-ink);
@@ -47,7 +68,7 @@ body {
   background-image: url('/images/login-bg.jpg');
   background-size: cover;
   background-position: center right;
-  background-color: #5C0F14;
+  background-color: #4A0E14; /* brand-900 fallback */
   transform: scale(1.07);
   filter: blur(6px);
 }

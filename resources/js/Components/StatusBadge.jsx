@@ -1,34 +1,40 @@
 import { CheckCircle, Clock, AlertCircle, XCircle, ShieldAlert } from 'lucide-react'
 
-// Document statuses
+// ── Status configurations ─────────────────────────────────────────────────────
+// Every status uses SOFT backgrounds with colored text — never a solid crimson
+// block that could be mistaken for a primary button.
+
 const docConfig = {
-  pending:    { label: 'Pending',    icon: Clock,        className: 'bg-amber-100 text-amber-800' },
-  incomplete: { label: 'Incomplete', icon: AlertCircle,  className: 'bg-orange-100 text-orange-800' },
-  verified:   { label: 'Verified',   icon: CheckCircle,  className: 'bg-green-100 text-green-800' },
-  // Rejected: solid dark crimson fill, white text — clearly an alert, not a button
-  rejected:   { label: 'Rejected',   icon: ShieldAlert,  className: 'bg-danger text-white' },
+  pending:    { label: 'Pending',    icon: Clock,       bg: 'bg-[#FBEFD9]', text: 'text-[#B45309]' },
+  incomplete: { label: 'Incomplete', icon: AlertCircle, bg: 'bg-[#EEEAE7]', text: 'text-[#5F5656]' },
+  verified:   { label: 'Verified',   icon: CheckCircle, bg: 'bg-[#E6F2EB]', text: 'text-[#1E7B4F]' },
+  rejected:   { label: 'Rejected',   icon: XCircle,     bg: 'bg-[#FBE7E5]', text: 'text-[#B3261E]' },
 }
 
-// Beneficiary statuses
 const benConfig = {
-  pending:  { label: 'Pending',  icon: Clock,       className: 'bg-amber-100 text-amber-800' },
-  approved: { label: 'Approved', icon: CheckCircle, className: 'bg-green-100 text-green-800' },
-  // Rejected: same solid alarm treatment
-  rejected: { label: 'Rejected', icon: ShieldAlert, className: 'bg-danger text-white' },
+  pending:  { label: 'Pending',  icon: Clock,       bg: 'bg-[#FBEFD9]', text: 'text-[#B45309]' },
+  approved: { label: 'Approved', icon: CheckCircle, bg: 'bg-[#E6F2EB]', text: 'text-[#1E7B4F]' },
+  rejected: { label: 'Rejected', icon: XCircle,     bg: 'bg-[#FBE7E5]', text: 'text-[#B3261E]' },
 }
+
+// Fallback for unknown statuses
+const fallback = { label: 'Unknown', icon: Clock, bg: 'bg-[#EEEAE7]', text: 'text-[#5F5656]' }
 
 export default function StatusBadge({ status, type = 'beneficiary', size = 'sm' }) {
   const config = type === 'document' ? docConfig : benConfig
-  const cfg = config[status] ?? { label: status, icon: Clock, className: 'bg-gray-100 text-gray-700' }
+  const cfg = config[status] ?? { ...fallback, label: status }
   const Icon = cfg.icon
 
   const textSize = size === 'sm' ? 'text-xs' : 'text-sm'
-  const iconSize = size === 'sm' ? 14 : 16
-  const padding  = size === 'sm' ? 'px-2 py-0.5' : 'px-3 py-1'
+  const iconSize = size === 'sm' ? 12 : 14
+  const padding  = size === 'sm' ? 'px-2 py-0.5' : 'px-2.5 py-1'
 
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full font-semibold ${textSize} ${padding} ${cfg.className}`}>
-      <Icon size={iconSize} />
+    <span
+      className={`inline-flex items-center gap-1 rounded-full font-semibold leading-none
+        ${textSize} ${padding} ${cfg.bg} ${cfg.text}`}
+    >
+      <Icon size={iconSize} aria-hidden="true" />
       {cfg.label}
     </span>
   )

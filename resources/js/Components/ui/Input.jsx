@@ -6,7 +6,7 @@ export default function Input({ label, error, id: externalId, className = '', ..
   return (
     <div className="flex flex-col gap-1">
       {label && (
-        <label htmlFor={inputId} className="text-sm font-medium text-brand-dark">
+        <label htmlFor={inputId} className="text-sm font-medium text-ink">
           {label}
         </label>
       )}
@@ -14,17 +14,18 @@ export default function Input({ label, error, id: externalId, className = '', ..
         id={inputId}
         aria-invalid={!!error}
         aria-describedby={error ? `${inputId}-err` : undefined}
-        className={`w-full rounded-xl border px-4 py-2.5 text-base bg-white
-          focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus:border-transparent
-          min-h-[44px] transition-colors
+        className={`w-full rounded-xl border px-4 py-2.5 text-sm bg-white text-ink
+          focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus:border-transparent
+          min-h-[44px] transition-colors duration-150
+          placeholder:text-ink-3
           ${error
             ? 'border-danger focus-visible:ring-danger'
-            : 'border-gray-300 hover:border-brand-bright'
+            : 'border-[#E6DEDA] hover:border-brand-500'
           } ${className}`}
         {...props}
       />
       {error && (
-        <p id={`${inputId}-err`} role="alert" className="text-sm text-danger">
+        <p id={`${inputId}-err`} role="alert" className="text-xs text-danger mt-0.5">
           {error}
         </p>
       )}

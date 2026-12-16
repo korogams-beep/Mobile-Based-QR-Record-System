@@ -89,37 +89,34 @@ export default function Login() {
   }
 
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center overflow-x-hidden bg-brand-dark">
+    <div className="relative min-h-screen flex flex-col items-center justify-center overflow-x-hidden bg-brand-900">
 
       {/* ── Background image layer (blurred, scaled to hide edges) ──────── */}
       <div className="login-bg-blur" aria-hidden="true" />
 
       {/* ── Dark crimson overlay (40% opacity) ─────────────────────────── */}
-      <div className="fixed inset-0 z-[1] bg-brand-dark/40" aria-hidden="true" />
+      <div className="fixed inset-0 z-[1] bg-brand-900/40" aria-hidden="true" />
 
       {/* ── Page content ─────────────────────────────────────────────────── */}
-      <div className="relative z-10 w-full max-w-sm md:max-w-md px-4 py-8 flex flex-col gap-5">
+      <div className="relative z-10 w-full max-w-sm md:max-w-md px-4 py-10 flex flex-col gap-5">
 
         {/* Logo / app name */}
         <div className="flex flex-col items-center gap-2 text-center">
-          <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-lg">
+          <div className="w-14 h-14 bg-brand-700 rounded-2xl flex items-center justify-center shadow-lg">
             <QrCode size={30} color="white" aria-hidden="true" />
           </div>
           <h1 className="text-white text-2xl font-bold tracking-tight">Livelihood QR</h1>
-          <p className="text-white/70 text-sm leading-snug max-w-xs">
-            Mobile-Based Record Management System
-          </p>
         </div>
 
         {/* ── Sign-in card ─────────────────────────────────────────────── */}
         <div className="bg-white rounded-2xl shadow-xl px-6 py-7 flex flex-col gap-4">
-          <h2 className="text-brand-dark font-bold text-lg">Sign In</h2>
+          <h2 className="text-ink font-bold text-lg">Sign In</h2>
 
           {/* Credential error banner */}
           {credentialErr && (
             <div
               role="alert"
-              className="bg-brand-tint border border-brand-bright rounded-xl px-4 py-3 text-sm text-danger font-medium"
+              className="bg-danger-bg border border-brand-200 rounded-xl px-4 py-3 text-sm text-danger font-medium"
             >
               {credentialErr}
             </div>
@@ -129,7 +126,7 @@ export default function Login() {
 
             {/* Username */}
             <div className="flex flex-col gap-1">
-              <label htmlFor={usernameId} className="text-sm font-medium text-brand-dark">
+              <label htmlFor={usernameId} className="text-sm font-medium text-ink">
                 Username
               </label>
               <input
@@ -147,8 +144,8 @@ export default function Login() {
                 aria-describedby={fieldErrors.username ? usernameErr : undefined}
                 placeholder="e.g. staff1"
                 className={`w-full rounded-xl border px-4 py-2.5 text-base bg-white min-h-[44px]
-                  focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus:border-transparent transition-colors
-                  ${fieldErrors.username ? 'border-danger focus-visible:ring-danger' : 'border-gray-300 hover:border-brand-bright'}`}
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus:border-transparent transition-colors
+                  ${fieldErrors.username ? 'border-danger focus-visible:ring-danger' : 'border-border hover:border-brand-500'}`}
               />
               {fieldErrors.username && (
                 <p id={usernameErr} role="alert" className="text-sm text-danger">{fieldErrors.username}</p>
@@ -157,7 +154,7 @@ export default function Login() {
 
             {/* Password + show/hide toggle */}
             <div className="flex flex-col gap-1">
-              <label htmlFor={passwordId} className="text-sm font-medium text-brand-dark">
+              <label htmlFor={passwordId} className="text-sm font-medium text-ink">
                 Password
               </label>
               <div className="relative">
@@ -171,8 +168,8 @@ export default function Login() {
                   aria-describedby={fieldErrors.password ? passwordErr : undefined}
                   placeholder="••••••••"
                   className={`w-full rounded-xl border px-4 pr-12 py-2.5 text-base bg-white min-h-[44px]
-                    focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus:border-transparent transition-colors
-                    ${fieldErrors.password ? 'border-danger focus-visible:ring-danger' : 'border-gray-300 hover:border-brand-bright'}`}
+                    focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus:border-transparent transition-colors
+                    ${fieldErrors.password ? 'border-danger focus-visible:ring-danger' : 'border-border hover:border-brand-500'}`}
                 />
                 {/* Show / hide toggle — 44px tap area */}
                 <button
@@ -180,9 +177,9 @@ export default function Login() {
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   aria-pressed={showPassword}
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-0 top-0 h-full w-11 flex items-center justify-center text-gray-400
-                    hover:text-brand-dark transition-colors rounded-r-xl
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset"
+                  className="absolute right-0 top-0 h-full w-11 flex items-center justify-center text-ink-3
+                    hover:text-ink transition-colors rounded-r-xl
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-inset"
                 >
                   {showPassword
                     ? <EyeOff size={18} aria-hidden="true" />
@@ -199,11 +196,11 @@ export default function Login() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full min-h-[52px] rounded-xl bg-brand text-white font-semibold text-base
+              className={`w-full min-h-[52px] rounded-xl bg-brand-700 text-white font-semibold text-base
                 flex items-center justify-center gap-2
-                hover:bg-brand-dark active:bg-brand-dark transition-colors
+                hover:bg-brand-600 active:bg-brand-800 transition-colors duration-150
                 disabled:opacity-60 disabled:cursor-not-allowed
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2`}
             >
               {submitting && <Loader size={18} className="animate-spin" aria-hidden="true" />}
               {submitting ? 'Signing in…' : 'Sign In'}
@@ -239,7 +236,7 @@ export default function Login() {
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-1 focus-visible:ring-offset-transparent"
                 >
                   <span className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
-                    role === 'admin' ? 'bg-gold/20 text-gold' : 'bg-white/20 text-white'
+                    role === 'admin' ? 'bg-brand-100 text-brand-700' : 'bg-white/20 text-white'
                   }`}>
                     {loading
                       ? <Loader size={18} className="animate-spin" aria-hidden="true" />

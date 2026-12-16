@@ -35,12 +35,12 @@ export default function BeneficiariesIndex() {
               placeholder="Search name or barangay…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand hover:border-brand-bright min-h-[44px] transition-colors"
+              className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-[#E6DEDA] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 hover:border-brand-500 min-h-[44px] transition-colors duration-150 text-ink placeholder:text-ink-3"
             />
           </div>
           <Link href="/beneficiaries/create" className="shrink-0">
-            <button className="inline-flex items-center gap-1.5 bg-brand text-white font-semibold text-sm px-4 py-2.5 rounded-xl min-h-[44px] hover:bg-brand-dark transition-colors">
-              <UserPlus size={16} />
+            <button className="inline-flex items-center gap-1.5 bg-brand-700 text-white font-semibold text-sm px-4 py-2.5 rounded-xl min-h-[44px] hover:bg-brand-600 transition-colors duration-150">
+              <UserPlus size={16} aria-hidden="true" />
               <span className="hidden sm:inline">Register</span>
             </button>
           </Link>
@@ -55,8 +55,8 @@ export default function BeneficiariesIndex() {
               aria-pressed={filter === s}
               className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold capitalize transition-colors min-h-[36px] ${
                 filter === s
-                  ? 'bg-brand text-white'
-                  : 'bg-white text-gray-600 border border-gray-200 hover:border-brand hover:text-brand'
+                  ? 'bg-brand-700 text-white'
+                  : 'bg-white text-ink-2 border border-[#E6DEDA] hover:border-brand-500 hover:text-brand-700'
               }`}
             >
               {s}
@@ -66,13 +66,13 @@ export default function BeneficiariesIndex() {
           <select
             value={barangay}
             onChange={(e) => setBarangay(e.target.value)}
-            className="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-gray-200 bg-white text-gray-600 hover:border-brand min-h-[36px] focus:outline-none focus:ring-2 focus:ring-brand"
+            className="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-[#E6DEDA] bg-white text-ink-2 hover:border-brand-500 min-h-[36px] focus:outline-none focus:ring-2 focus:ring-brand-700"
             aria-label="Filter by barangay"
           >
             <option value="">All barangays</option>
             {barangays.map((b) => <option key={b} value={b}>{b}</option>)}
           </select>
-          <span className="ml-auto shrink-0 text-sm text-gray-400 self-center pr-1">
+          <span className="ml-auto shrink-0 text-xs text-ink-2 self-center pr-1">
             {filtered.length} records
           </span>
         </div>
@@ -80,8 +80,8 @@ export default function BeneficiariesIndex() {
         {/* Card grid: 1 col phone, 2 col tablet, 3 col desktop */}
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center gap-3 py-16 text-center">
-            <Users size={40} className="text-gray-200" />
-            <p className="text-sm font-semibold text-gray-500">
+            <Users size={40} className="text-ink-3" aria-hidden="true" />
+            <p className="text-sm font-semibold text-ink-2">
               {search || filter !== 'all' ? 'No records match your search.' : 'No beneficiaries yet.'}
             </p>
             {!search && filter === 'all' && !barangay && (
@@ -94,7 +94,7 @@ export default function BeneficiariesIndex() {
             {(search || filter !== 'all' || barangay) && (
               <button
                 onClick={() => { setSearch(''); setFilter('all'); setBarangay('') }}
-                className="text-xs text-brand underline"
+                className="text-xs text-brand-700 underline"
               >
                 Clear filters
               </button>

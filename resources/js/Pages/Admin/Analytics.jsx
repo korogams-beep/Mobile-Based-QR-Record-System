@@ -49,14 +49,14 @@ export default function Analytics() {
 
         {/* ── Page header row ────────────────────────────────────────────── */}
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[13px] text-gray-500 truncate max-w-xs">{filterSummary}</p>
+          <p className="text-xs text-ink-2 truncate max-w-xs">{filterSummary}</p>
 
           <div className="flex items-center gap-2 shrink-0">
             {/* Filter button — always visible */}
             <button
               type="button"
               onClick={() => setShowFilters(true)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white border border-gray-200 px-3 py-1.5 text-xs font-semibold text-brand-dark hover:border-brand-bright transition-colors min-h-[36px]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white border border-border px-3 py-1.5 text-xs font-semibold text-ink hover:border-brand-500 transition-colors duration-150 min-h-[36px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
             >
               <SlidersHorizontal size={14} />
               Filters
@@ -84,27 +84,20 @@ export default function Analytics() {
           </Link>
         </Can>
 
-        {/* ── Stat cards
-              Phone:   2×2 grid
-              Tablet:  2×2
-              Desktop: 4-column row ───────────────────────────────────────── */}
+        {/* ── Stat cards ───────────────────────────────────────────────────── */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <StatCard label="Total Beneficiaries" value={totals.beneficiaries} icon={Users}       color="text-brand-dark" />
-          <StatCard label="Approved"             value={totals.approved}      icon={CheckCircle} color="text-green-600" />
-          <StatCard label="Pending"              value={totals.pending}       icon={Clock}       color="text-yellow-600" />
+          <StatCard label="Total Beneficiaries" value={totals.beneficiaries} icon={Users}       color="text-brand-700" />
+          <StatCard label="Approved"             value={totals.approved}      icon={CheckCircle} color="text-success" />
+          <StatCard label="Pending"              value={totals.pending}       icon={Clock}       color="text-warning" />
           <StatCard
             label="Total Assistance"
             value={`₱${totals.assistance_amount.toLocaleString()}`}
             icon={DollarSign}
-            color="text-gold"
+            color="text-brand-700"
           />
         </div>
 
-        {/* ── Charts grid
-              Phone:   1 column
-              Tablet:  2 columns
-              Desktop: 12-col CSS grid — bar 8 cols, pie 4 cols on row 1
-                                          pie 4 cols, line 8 cols on row 2 ── */}
+        {/* ── Charts grid ─────────────────────────────────────────────────── */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4">
 
           {/* Bar: Beneficiaries per Barangay  — lg: col-span-8 */}
@@ -114,7 +107,7 @@ export default function Analytics() {
               data={per_barangay}
               dataKey="count"
               nameKey="name"
-              color="#9B1C23"
+              color="#8C1C28"
               height={260}
             />
           </div>
@@ -155,21 +148,19 @@ export default function Analytics() {
 
         {/* Repeat-claim / assistance log shortcut */}
         <Link href="/admin/assistance">
-          <Card className="p-4 flex items-center justify-between gap-2 hover:border-brand-bright transition-colors">
+          <Card className="p-4 flex items-center justify-between gap-2 hover:border-brand-500 transition-colors duration-150">
             <div>
               <p className="text-sm font-semibold text-ink">Repeat-claim attempts blocked</p>
-              <p className="text-xs text-gray-500">2 this month</p>
+              <p className="text-xs text-ink-2">2 this month</p>
             </div>
-            <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-brand shrink-0">
-              View logs <ArrowRight size={16} />
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 shrink-0">
+              View logs <ArrowRight size={15} />
             </span>
           </Card>
         </Link>
       </div>
 
-      {/* ── Filters panel
-            Phone / tablet: bottom sheet
-            Desktop:        right-side drawer (still max-w-sm so it doesn't eat the layout) ── */}
+      {/* ── Filters panel (bottom sheet on mobile, drawer on desktop) ─────── */}
       {showFilters && (
         <div
           className="fixed inset-0 z-40 bg-ink/50 flex items-end justify-center lg:items-start lg:justify-end"
@@ -182,26 +173,30 @@ export default function Analytics() {
           >
             {/* Handle / close */}
             <div className="flex items-center justify-between">
-              <div className="lg:hidden w-10 h-1 rounded-full bg-gray-300 mx-auto" />
+              <div className="lg:hidden w-10 h-1 rounded-full bg-border mx-auto" />
               <h2 className="text-base font-bold text-ink">Filters</h2>
-              <button onClick={() => setShowFilters(false)} aria-label="Close filters" className="p-1 rounded-lg hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
-                <X size={18} className="text-gray-500" />
+              <button
+                onClick={() => setShowFilters(false)}
+                aria-label="Close filters"
+                className="p-1 rounded-lg hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+              >
+                <X size={18} className="text-ink-2" />
               </button>
             </div>
 
             {/* Date range chips */}
             <div className="flex flex-col gap-2">
-              <p className="text-xs font-semibold text-gray-600 uppercase tracking-wide">Date range</p>
+              <p className="text-xs font-semibold text-ink-2">Date range</p>
               <div className="flex flex-wrap gap-2">
                 {DATE_RANGES.map((r) => (
                   <button
                     key={r}
                     type="button"
                     onClick={() => setDateRange(r)}
-                    className={`h-9 px-3 rounded-full text-xs font-semibold transition-colors ${
+                    className={`h-9 px-3 rounded-full text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-1 ${
                       dateRange === r
-                        ? 'bg-brand text-white'
-                        : 'bg-white border border-gray-200 text-gray-600 hover:border-brand-bright'
+                        ? 'bg-brand-700 text-white'
+                        : 'bg-white border border-border text-ink-2 hover:border-brand-500'
                     }`}
                   >
                     {r}

@@ -8,9 +8,9 @@ import { beneficiaries } from '../../data/mock'
 import { CheckCircle, XCircle, AlertCircle, ThumbsUp } from 'lucide-react'
 
 const typeLabels = {
-  valid_id: 'Valid ID',
+  valid_id:           'Valid ID',
   barangay_clearance: 'Barangay Clearance',
-  application_form: 'Application Form',
+  application_form:   'Application Form',
 }
 
 export default function ReviewShow({ id }) {
@@ -45,86 +45,82 @@ export default function ReviewShow({ id }) {
   return (
     <MobileLayout title="Review Documents" showBack backHref="/admin/reviews">
       <div className="py-4 max-w-2xl flex flex-col gap-4">
+
         {/* Profile summary */}
         <Card className="p-4">
           <div className="flex items-center justify-between">
             <div>
-              <p className="font-bold text-brand-dark">{beneficiary.full_name}</p>
-              <p className="text-xs text-gray-500 mt-0.5">{beneficiary.barangay} · {beneficiary.program}</p>
+              <p className="font-bold text-ink">{beneficiary.full_name}</p>
+              <p className="text-xs text-ink-2 mt-0.5">{beneficiary.barangay} · {beneficiary.program}</p>
             </div>
             <StatusBadge status={beneficiary.status} size="md" />
           </div>
         </Card>
 
         {/* Documents */}
-        {beneficiary.requirements.map((doc) => (
-          <Card key={doc.id} className="p-4 flex flex-col gap-3">
-            <div className="flex items-center justify-between">
-              <span className="font-semibold text-sm text-brand-dark">{typeLabels[doc.type]}</span>
-              <StatusBadge status={docStatuses[doc.id]} type="document" size="md" />
-            </div>
+        {beneficiary.requirements.map((doc) => {
+          const currentStatus = docStatuses[doc.id]
+          return (
+            <Card key={doc.id} className="p-4 flex flex-col gap-3">
+              <div className="flex items-center justify-between">
+                <span className="font-semibold text-sm text-ink">{typeLabels[doc.type]}</span>
+                <StatusBadge status={currentStatus} type="document" size="md" />
+              </div>
 
-            {/* Doc placeholder */}
-            <div className="w-full h-28 rounded-xl bg-surface border border-dashed border-rose-200 flex items-center justify-center text-xs text-gray-400">
-              Document preview
-            </div>
+              <div className="w-full h-28 rounded-xl bg-surface border border-dashed border-border flex items-center justify-center text-xs text-ink-2">
+                Document preview (not available in demo)
+              </div>
 
-            {/* Remarks */}
-            <textarea
-              className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand hover:border-brand-bright resize-none transition-colors"
-              rows={2}
-              placeholder="Remarks (optional for Verified, required for Incomplete/Rejected)…"
-              value={remarks[doc.id]}
-              onChange={(e) => setRemarks((prev) => ({ ...prev, [doc.id]: e.target.value }))}
-            />
+              <textarea
+                className="w-full border border-border rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 hover:border-brand-500 resize-none transition-colors duration-150 text-ink placeholder:text-ink-3"
+                rows={2}
+                placeholder="Remarks (optional for Verified, required for Incomplete/Rejected)…"
+                value={remarks[doc.id]}
+                onChange={(e) => setRemarks((prev) => ({ ...prev, [doc.id]: e.target.value }))}
+              />
 
-            {/* Action buttons — left-border tint shows outcome at a glance before pressing */}
-            <div className="flex gap-2">
-              <Button
-                type="button"
-                size="sm"
-                variant={docStatuses[doc.id] === 'verified' ? 'primary' : 'secondary'}
-                className={`flex-1 gap-1 border-l-4 ${
-                  docStatuses[doc.id] === 'verified'
-                    ? 'border-l-green-600'
-                    : 'border-l-green-300'
-                }`}
-                onClick={() => { setDocStatus(doc.id, 'verified'); handleSaveDoc(doc.id) }}
-              >
-                <CheckCircle size={14} />
-                Verify
-              </Button>
-              <Button
-                type="button"
-                size="sm"
-                variant={docStatuses[doc.id] === 'incomplete' ? 'gold' : 'secondary'}
-                className={`flex-1 gap-1 border-l-4 ${
-                  docStatuses[doc.id] === 'incomplete'
-                    ? 'border-l-amber-500'
-                    : 'border-l-amber-300'
-                }`}
-                onClick={() => { setDocStatus(doc.id, 'incomplete'); handleSaveDoc(doc.id) }}
-              >
-                <AlertCircle size={14} />
-                Incomplete
-              </Button>
-              <Button
-                type="button"
-                size="sm"
-                variant={docStatuses[doc.id] === 'rejected' ? 'danger' : 'secondary'}
-                className={`flex-1 gap-1 border-l-4 ${
-                  docStatuses[doc.id] === 'rejected'
-                    ? 'border-l-brand-dark'
-                    : 'border-l-rose-300'
-                }`}
-                onClick={() => { setDocStatus(doc.id, 'rejected'); handleSaveDoc(doc.id) }}
-              >
-                <XCircle size={14} />
-                Reject
-              </Button>
-            </div>
-          </Card>
-        ))}
+              {/* Action buttons — tinted background shows active outcome at a glance */}
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => { setDocStatus(doc.id, 'verified'); handleSaveDoc(doc.id) }}
+                  className={`flex-1 flex items-center justify-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold transition-colors min-h-[44px] border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-1 ${
+                    currentStatus === 'verified'
+                      ? 'bg-success-bg text-success border-success/30'
+                      : 'bg-white text-ink-2 border-border hover:border-success/50 hover:bg-success-bg/50'
+                  }`}
+                >
+                  <CheckCircle size={14} aria-hidden="true" />
+                  Verify
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setDocStatus(doc.id, 'incomplete'); handleSaveDoc(doc.id) }}
+                  className={`flex-1 flex items-center justify-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold transition-colors min-h-[44px] border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-1 ${
+                    currentStatus === 'incomplete'
+                      ? 'bg-warning-bg text-warning border-warning/30'
+                      : 'bg-white text-ink-2 border-border hover:border-warning/50 hover:bg-warning-bg/50'
+                  }`}
+                >
+                  <AlertCircle size={14} aria-hidden="true" />
+                  Incomplete
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setDocStatus(doc.id, 'rejected'); handleSaveDoc(doc.id) }}
+                  className={`flex-1 flex items-center justify-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold transition-colors min-h-[44px] border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-1 ${
+                    currentStatus === 'rejected'
+                      ? 'bg-danger-bg text-danger border-danger/30'
+                      : 'bg-white text-ink-2 border-border hover:border-danger/50 hover:bg-danger-bg/50'
+                  }`}
+                >
+                  <XCircle size={14} aria-hidden="true" />
+                  Reject
+                </button>
+              </div>
+            </Card>
+          )
+        })}
 
         {/* Approve */}
         <div className="flex flex-col gap-1.5">
@@ -140,7 +136,7 @@ export default function ReviewShow({ id }) {
             Approve Beneficiary
           </Button>
           {!canApprove && (
-            <p className="text-xs text-center text-gray-500">
+            <p className="text-xs text-center text-ink-2">
               {notVerifiedCount} document{notVerifiedCount !== 1 ? 's' : ''} not yet verified
             </p>
           )}
