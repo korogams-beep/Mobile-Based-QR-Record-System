@@ -47,7 +47,7 @@ export default function LogAssistance({ id }) {
   }
 
   return (
-    <MobileLayout title="Log Assistance" showBack backHref={`/lookup/${beneficiary.qr_token}`}>
+    <MobileLayout title="Log Assistance" showBack backHref={beneficiary.qr_token ? `/lookup/${beneficiary.qr_token}` : '/scan'}>
       <div className="py-4 flex justify-center">
         <form
           onSubmit={handleSubmit}

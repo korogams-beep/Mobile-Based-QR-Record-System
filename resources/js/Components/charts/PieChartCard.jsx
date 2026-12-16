@@ -1,22 +1,33 @@
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts'
 import Card from '../ui/Card'
 
-const COLORS = ['#9B1C23', '#C8323A', '#D9A441', '#6B7280', '#5C0F14', '#E8A0A4']
+// On-brand palette: crimson scale + gold + green + neutral
+const COLORS = ['#9B1C23', '#D9A441', '#2D7A4F', '#6B7280', '#C8323A', '#E8A0A4']
 
-// Custom legend that wraps instead of overflowing
 function WrappedLegend({ payload }) {
   return (
-    <ul className="flex flex-wrap justify-center gap-x-3 gap-y-1 mt-2">
+    <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 mt-2 px-2">
       {payload.map((entry, i) => (
-        <li key={i} className="flex items-center gap-1 text-[11px] text-gray-600">
+        <li key={i} className="flex items-center gap-1.5 text-xs text-gray-600">
           <span
-            className="w-2.5 h-2.5 rounded-full shrink-0"
+            className="w-2 h-2 rounded-full shrink-0"
             style={{ background: entry.color }}
+            aria-hidden="true"
           />
           {entry.value}
         </li>
       ))}
     </ul>
+  )
+}
+
+function CustomTooltip({ active, payload }) {
+  if (!active || !payload?.length) return null
+  return (
+    <div className="bg-white border border-rose-100 rounded-xl shadow-sm px-3 py-2 text-xs">
+      <p className="font-semibold text-brand-dark">{payload[0].name}</p>
+      <p className="text-brand tabular-nums">{payload[0].value}</p>
+    </div>
   )
 }
 
@@ -31,12 +42,18 @@ export default function PieChartCard({
     return (
       <Card className="p-4 flex flex-col gap-2">
         <p className="text-sm font-semibold text-brand-dark">{title}</p>
-        <p className="text-xs text-gray-400 py-8 text-center">No data yet</p>
+        <p className="text-sm text-gray-500 py-10 text-center">No data yet.</p>
       </Card>
     )
   }
 
   const radius = Math.min(70, height / 3)
+
+  // Only render percent label when slice is big enough to hold it
+  function renderLabel({ percent }) {
+    if (percent < 0.12) return null
+    return `${(percent * 100).toFixed(0)}%`
+  }
 
   return (
     <Card className="p-4 flex flex-col gap-2">
@@ -50,17 +67,14 @@ export default function PieChartCard({
             cx="50%"
             cy="45%"
             outerRadius={radius}
-            label={({ percent }) => `${(percent * 100).toFixed(0)}%`}
+            label={renderLabel}
             labelLine={false}
           >
             {data.map((_, i) => (
               <Cell key={i} fill={COLORS[i % COLORS.length]} />
             ))}
           </Pie>
-          <Tooltip
-            formatter={(v, name) => [v, name]}
-            contentStyle={{ fontSize: 12, borderRadius: 8 }}
-          />
+          <Tooltip content={<CustomTooltip />} />
           <Legend content={<WrappedLegend />} />
         </PieChart>
       </ResponsiveContainer>

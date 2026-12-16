@@ -189,14 +189,15 @@ function ReviewDetailPanel({ beneficiary }) {
             value={remarks[doc.id]}
             onChange={(e) => setRemarks((prev) => ({ ...prev, [doc.id]: e.target.value }))}
           />
+          {/* Action buttons — left-border tint shows outcome at a glance */}
           <div className="flex gap-2">
-            <Button type="button" size="sm" variant={docStatuses[doc.id] === 'verified'   ? 'primary'   : 'secondary'} className="flex-1 gap-1" onClick={() => setDocStatus(doc.id, 'verified')}>
+            <Button type="button" size="sm" variant={docStatuses[doc.id] === 'verified'   ? 'primary'   : 'secondary'} className={`flex-1 gap-1 border-l-4 ${docStatuses[doc.id] === 'verified'   ? 'border-l-green-600' : 'border-l-green-300'}`} onClick={() => setDocStatus(doc.id, 'verified')}>
               <CheckCircle size={14} /> Verify
             </Button>
-            <Button type="button" size="sm" variant={docStatuses[doc.id] === 'incomplete' ? 'gold'      : 'secondary'} className="flex-1 gap-1" onClick={() => setDocStatus(doc.id, 'incomplete')}>
+            <Button type="button" size="sm" variant={docStatuses[doc.id] === 'incomplete' ? 'gold'      : 'secondary'} className={`flex-1 gap-1 border-l-4 ${docStatuses[doc.id] === 'incomplete' ? 'border-l-amber-500' : 'border-l-amber-300'}`} onClick={() => setDocStatus(doc.id, 'incomplete')}>
               <AlertIcon size={14} /> Incomplete
             </Button>
-            <Button type="button" size="sm" variant={docStatuses[doc.id] === 'rejected'   ? 'danger'    : 'secondary'} className="flex-1 gap-1" onClick={() => setDocStatus(doc.id, 'rejected')}>
+            <Button type="button" size="sm" variant={docStatuses[doc.id] === 'rejected'   ? 'danger'    : 'secondary'} className={`flex-1 gap-1 border-l-4 ${docStatuses[doc.id] === 'rejected'   ? 'border-l-brand-dark' : 'border-l-rose-300'}`} onClick={() => setDocStatus(doc.id, 'rejected')}>
               <XCircle size={14} /> Reject
             </Button>
           </div>

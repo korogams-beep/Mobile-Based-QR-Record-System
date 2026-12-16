@@ -1,5 +1,6 @@
 import { QRCodeSVG } from 'qrcode.react'
 import Card from './ui/Card'
+import Button from './ui/Button'
 import { Download } from 'lucide-react'
 
 export default function QrCard({ token, name }) {
@@ -19,25 +20,28 @@ export default function QrCard({ token, name }) {
   }
 
   return (
-    <Card className="p-6 flex flex-col items-center gap-4">
-      <div className="p-3 bg-white rounded-xl border border-gray-100 shadow-sm">
+    <Card className="p-5 flex flex-col items-center gap-4">
+      {/* White border keeps the QR scannable regardless of card background */}
+      <div className="p-3 bg-white rounded-xl border border-gray-100">
         <QRCodeSVG
           id="qr-svg"
           value={qrValue}
-          size={180}
+          size={176}
           level="M"
           bgColor="#ffffff"
           fgColor="#000000"
         />
       </div>
       <p className="text-sm font-semibold text-brand-dark text-center">{name}</p>
-      <button
+      <Button
+        variant="ghost"
+        size="sm"
+        className="gap-1.5 w-auto"
         onClick={handleDownload}
-        className="flex items-center gap-2 text-sm text-brand-bright font-medium hover:underline"
       >
-        <Download size={16} />
+        <Download size={15} aria-hidden="true" />
         Save QR Code
-      </button>
+      </Button>
     </Card>
   )
 }

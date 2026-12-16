@@ -1,6 +1,14 @@
 // mock.js — dummy data for frontend phase only
 // Shapes match SPEC.md section 6
 
+// ─── Demo accounts (frontend phase only) ─────────────────────────────────────
+// Replace with real authentication when the backend is built.
+// NEVER use real credentials here.
+export const demoAccounts = [
+  { username: 'staff1',  password: 'demo1234', role: 'staff', name: 'Field Staff' },
+  { username: 'admin1',  password: 'demo1234', role: 'admin', name: 'Administrator' },
+]
+
 export const barangays = [
   'Barangay 1 - Poblacion',
   'Barangay 2 - Uno',

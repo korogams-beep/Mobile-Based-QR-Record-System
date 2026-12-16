@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 
 @theme {
+  /* ── Brand palette ───────────────────────────────────────── */
   --color-brand-dark:   #5C0F14;
   --color-brand:        #9B1C23;
   --color-brand-bright: #C8323A;
@@ -9,10 +10,55 @@
   --color-danger:       #5C0F14;
   --color-surface:      #FFF8F6;
   --color-ink:          #2A1215;
+
+  /* ── Design tokens ───────────────────────────────────────── */
+  /* Radius */
+  --radius-card:    1rem;      /* 16px — cards */
+  --radius-input:   0.75rem;   /* 12px — inputs, buttons */
+  --radius-pill:    9999px;    /* chips, badges */
+
+  /* Shadow — one level only, offset + soft blur */
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+
+  /* Transition */
+  --transition-fast: 150ms ease;
 }
 
 body {
   background: var(--color-surface);
   color: var(--color-ink);
   padding-bottom: env(safe-area-inset-bottom);
+  -webkit-font-smoothing: antialiased;
 }
+
+/* ── Reduced motion ──────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Login page background ───────────────────────────────────── */
+.login-bg-blur {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: url('/images/login-bg.jpg');
+  background-size: cover;
+  background-position: center right;
+  background-color: #5C0F14;
+  transform: scale(1.07);
+  filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-bg-blur {
+    filter: none;
+    transform: none;
+  }
+}
+
+/* ── Utility: hide scrollbar but keep scroll ─────────────────── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

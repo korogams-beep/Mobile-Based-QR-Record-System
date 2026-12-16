@@ -49,7 +49,7 @@ export default function MobileLayout({ children, title, showBack = false, backHr
     return (
       <Link
         href={href}
-        className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+        className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors duration-150 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
           active
             ? 'bg-brand text-white'
             : 'text-white/70 hover:bg-white/10 hover:text-white'
@@ -88,7 +88,7 @@ export default function MobileLayout({ children, title, showBack = false, backHr
         <div className="px-4 py-4 border-t border-white/10 flex flex-col gap-3">
           {role && (
             <div className="flex items-center gap-2">
-              <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${roleBadgeClass}`}>
+              <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${roleBadgeClass}`}>
                 {ROLE_LABELS[role]}
               </span>
             </div>
@@ -146,7 +146,7 @@ export default function MobileLayout({ children, title, showBack = false, backHr
             </nav>
             <div className="px-4 py-4 border-t border-white/10 flex flex-col gap-3">
               {role && (
-                <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full self-start ${roleBadgeClass}`}>
+                <span className={`text-xs font-semibold px-2 py-0.5 rounded-full self-start ${roleBadgeClass}`}>
                   {ROLE_LABELS[role]}
                 </span>
               )}
@@ -193,7 +193,7 @@ export default function MobileLayout({ children, title, showBack = false, backHr
 
             {/* Role badge (desktop only — sidebar shows it too) */}
             {role && (
-              <span className={`hidden lg:inline text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${roleBadgeClass}`}>
+              <span className={`hidden lg:inline text-xs font-semibold px-2 py-0.5 rounded-full shrink-0 ${roleBadgeClass}`}>
                 {ROLE_LABELS[role]}
               </span>
             )}

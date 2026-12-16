@@ -184,7 +184,7 @@ export default function Analytics() {
             <div className="flex items-center justify-between">
               <div className="lg:hidden w-10 h-1 rounded-full bg-gray-300 mx-auto" />
               <h2 className="text-base font-bold text-ink">Filters</h2>
-              <button onClick={() => setShowFilters(false)} className="p-1 rounded-lg hover:bg-surface">
+              <button onClick={() => setShowFilters(false)} aria-label="Close filters" className="p-1 rounded-lg hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
                 <X size={18} className="text-gray-500" />
               </button>
             </div>
