@@ -28,14 +28,13 @@ export default function ReviewShow({ id }) {
     setDocStatuses((prev) => ({ ...prev, [docId]: status }))
   }
 
+  const notVerifiedCount = beneficiary.requirements.filter(
+    (r) => docStatuses[r.id] !== 'verified',
+  ).length
+  const canApprove = notVerifiedCount === 0
+
   function handleApprove() {
-    const allVerified = beneficiary.requirements.every(
-      (r) => docStatuses[r.id] === 'verified',
-    )
-    if (!allVerified) {
-      setToast({ message: 'All documents must be Verified before approving.', type: 'error' })
-      return
-    }
+    if (!canApprove) return
     setToast({ message: 'Beneficiary approved! QR code generated.', type: 'success' })
   }
 
@@ -45,7 +44,7 @@ export default function ReviewShow({ id }) {
 
   return (
     <MobileLayout title="Review Documents" showBack backHref="/admin/reviews">
-      <div className="p-4 flex flex-col gap-4">
+      <div className="py-4 max-w-2xl flex flex-col gap-4">
         {/* Profile summary */}
         <Card className="p-4">
           <div className="flex items-center justify-between">
@@ -116,10 +115,24 @@ export default function ReviewShow({ id }) {
         ))}
 
         {/* Approve */}
-        <Button size="lg" variant="primary" className="gap-2" onClick={handleApprove}>
-          <ThumbsUp size={18} />
-          Approve Beneficiary
-        </Button>
+        <div className="flex flex-col gap-1.5">
+          <Button
+            size="lg"
+            variant="primary"
+            className="gap-2"
+            onClick={handleApprove}
+            disabled={!canApprove}
+            aria-disabled={!canApprove}
+          >
+            <ThumbsUp size={18} />
+            Approve Beneficiary
+          </Button>
+          {!canApprove && (
+            <p className="text-xs text-center text-gray-500">
+              {notVerifiedCount} document{notVerifiedCount !== 1 ? 's' : ''} not yet verified
+            </p>
+          )}
+        </div>
       </div>
 
       {toast && (
