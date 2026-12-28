@@ -1,25 +1,22 @@
 <?php
 
-use Inertia\Inertia;
-use Illuminate\Http\Request;
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
-// Guest routes
-Route::get('/login', fn () => Inertia::render('Auth/Login'));
-
-Route::post('/demo-login', function (Request $request) {
-    $data = $request->validate(['role' => 'required|in:staff,admin']);
-    $request->session()->put('demo_role', $data['role']);
-    return redirect('/');
+// ── Guest-only ────────────────────────────────────────────────────────────────
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 });
 
-Route::post('/logout', function (Request $request) {
-    $request->session()->forget('demo_role');
-    return redirect('/login');
-});
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth');
 
-// Field Staff and Administrator
+// ── Field Staff and Administrator ─────────────────────────────────────────────
 Route::middleware('role:staff,admin')->group(function () {
+    Route::get('/password', [AuthController::class, 'showChangePassword']);
+    Route::post('/password', [AuthController::class, 'changePassword']);
+
     Route::get('/', fn () => Inertia::render('Dashboard'));
 
     Route::get('/beneficiaries', fn () => Inertia::render('Beneficiaries/Index'));
@@ -32,7 +29,7 @@ Route::middleware('role:staff,admin')->group(function () {
     Route::get('/lookup/{token}', fn ($token) => Inertia::render('Monitoring/Result', ['token' => $token]));
 });
 
-// Administrator only
+// ── Administrator only ────────────────────────────────────────────────────────
 Route::middleware('role:admin')->group(function () {
     Route::get('/admin/reviews', fn () => Inertia::render('Admin/ReviewQueue'));
     Route::get('/admin/reviews/{id}', fn ($id) => Inertia::render('Admin/ReviewShow', ['id' => $id]))->whereNumber('id');
