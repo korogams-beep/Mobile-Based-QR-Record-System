@@ -1,53 +1,35 @@
-import { useState } from 'react'
+import { useForm } from '@inertiajs/react'
 import MobileLayout from '../../Layouts/MobileLayout'
 import Input from '../../Components/ui/Input'
 import Select from '../../Components/ui/Select'
 import Button from '../../Components/ui/Button'
-import Toast from '../../Components/ui/Toast'
-import { beneficiaries, programs } from '../../data/mock'
 import { Loader } from 'lucide-react'
 
-function validate(form, today) {
-  const errors = {}
-  if (!form.type) errors.type = 'Select a type of assistance.'
-  if (!form.date) errors.date = 'Date is required.'
-  else if (form.date > today) errors.date = 'Date cannot be in the future.'
-  if (!form.amount) errors.amount = 'Amount is required.'
-  else if (Number(form.amount) <= 0) errors.amount = 'Amount must be greater than 0.'
-  return errors
-}
-
-export default function LogAssistance({ id }) {
-  const beneficiary = beneficiaries.find((b) => b.id === Number(id)) ?? beneficiaries[0]
+export default function LogAssistance({ beneficiary }) {
   const today = new Date().toLocaleDateString('en-CA')
 
-  const [form, setForm]     = useState({ program: beneficiary.program, date: today, type: '', amount: '' })
-  const [errors, setErrors] = useState({})
-  const [saving, setSaving] = useState(false)
-  const [toast, setToast]   = useState(null)
+  const { data, setData, post, processing, errors } = useForm({
+    beneficiary_id: beneficiary.id,
+    date:           today,
+    type:           '',
+    amount:         '',
+  })
 
   function set(field) {
-    return (e) => {
-      setForm((prev) => ({ ...prev, [field]: e.target.value }))
-      setErrors((prev) => { const n = { ...prev }; delete n[field]; return n })
-    }
+    return (e) => setData(field, e.target.value)
   }
 
   function handleSubmit(e) {
     e.preventDefault()
-    const fieldErrors = validate(form, today)
-    if (Object.keys(fieldErrors).length > 0) { setErrors(fieldErrors); return }
-    setSaving(true)
-    setTimeout(() => {
-      setSaving(false)
-      setToast({ message: 'Assistance logged successfully!', type: 'success' })
-      setForm((prev) => ({ ...prev, type: '', amount: '' }))
-      setErrors({})
-    }, 700)
+    post('/assistance')
   }
 
   return (
-    <MobileLayout title="Log Assistance" showBack backHref={beneficiary.qr_token ? `/lookup/${beneficiary.qr_token}` : '/scan'}>
+    <MobileLayout
+      title="Log Assistance"
+      showBack
+      backHref={beneficiary.qr_token ? `/lookup/${beneficiary.qr_token}` : '/scan'}
+    >
       <div className="py-4 flex justify-center">
         <form
           onSubmit={handleSubmit}
@@ -58,14 +40,15 @@ export default function LogAssistance({ id }) {
             Logging for <span className="font-semibold text-ink">{beneficiary.full_name}</span>.
           </p>
 
-          <Select label="Program" value={form.program} onChange={set('program')}>
-            {programs.map((p) => <option key={p.id} value={p.name}>{p.name}</option>)}
-          </Select>
+          {/* Program is fixed to the beneficiary's record — staff cannot change it (Fix 4) */}
+          <p className="text-sm text-ink-2">
+            Program: <span className="font-semibold text-ink">{beneficiary.program}</span>
+          </p>
 
           <Input
             label="Date of Release"
             type="date"
-            value={form.date}
+            value={data.date}
             onChange={set('date')}
             max={today}
             error={errors.date}
@@ -73,7 +56,7 @@ export default function LogAssistance({ id }) {
 
           <Select
             label="Type of Assistance"
-            value={form.type}
+            value={data.type}
             onChange={set('type')}
             error={errors.type}
           >
@@ -88,7 +71,7 @@ export default function LogAssistance({ id }) {
             label="Amount (₱)"
             type="number"
             placeholder="0.00"
-            value={form.amount}
+            value={data.amount}
             onChange={set('amount')}
             min="0.01"
             step="0.01"
@@ -96,15 +79,18 @@ export default function LogAssistance({ id }) {
           />
 
           <div className="flex justify-end">
-            <Button type="submit" size="lg" className="w-full md:w-auto md:px-10 gap-2" disabled={saving}>
-              {saving && <Loader size={16} className="animate-spin" />}
-              {saving ? 'Saving…' : 'Save'}
+            <Button
+              type="submit"
+              size="lg"
+              className="w-full md:w-auto md:px-10 gap-2"
+              disabled={processing}
+            >
+              {processing && <Loader size={16} className="animate-spin" />}
+              {processing ? 'Saving…' : 'Save'}
             </Button>
           </div>
         </form>
       </div>
-
-      {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
     </MobileLayout>
   )
 }

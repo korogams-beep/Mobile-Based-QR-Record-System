@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import MobileLayout from '../../Layouts/MobileLayout'
 import Card from '../../Components/ui/Card'
-import { assistanceLogEntries } from '../../data/mock'
 import { CheckCircle, Clock, ShieldAlert, List } from 'lucide-react'
 
 const FILTERS = [
@@ -10,14 +9,13 @@ const FILTERS = [
   { key: 'repeat_claim', label: 'Repeat claim' },
 ]
 
-// Status badges: never use a solid-block color for warning/danger — use bg + text token pair
 const STATUS_CONFIG = {
   repeat_claim: { label: 'Repeat claim', icon: ShieldAlert, className: 'bg-danger-bg text-danger' },
   released:     { label: 'Released',     icon: CheckCircle, className: 'bg-success-bg text-success' },
   unverified:   { label: 'Unverified',   icon: Clock,       className: 'bg-neutral-bg text-neutral' },
 }
 
-export default function AssistanceLog() {
+export default function AssistanceLog({ assistanceLogEntries = [] }) {
   const [filter, setFilter] = useState('all')
 
   const filtered = assistanceLogEntries.filter(

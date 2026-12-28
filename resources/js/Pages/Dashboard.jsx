@@ -5,7 +5,6 @@ import BeneficiaryCard from '../Components/BeneficiaryCard'
 import Button from '../Components/ui/Button'
 import Card from '../Components/ui/Card'
 import Can from '../Components/Can'
-import { beneficiaries, analytics } from '../data/mock'
 import { useAuth } from '../lib/permissions'
 import {
   Users, CheckCircle, Clock, DollarSign,
@@ -18,20 +17,8 @@ const DOC_TYPE_LABELS = {
   application_form:   'Application Form',
 }
 
-export default function Dashboard() {
-  const recent = beneficiaries.slice(0, 4)
-  const { totals } = analytics
+export default function Dashboard({ totals, recent = [], needsAttention = [], pendingReview = 0 }) {
   const { user } = useAuth()
-
-  const pendingReview = beneficiaries.filter((b) =>
-    b.requirements.some((r) => r.status === 'pending' || r.status === 'incomplete'),
-  ).length
-
-  const needsAttention = beneficiaries.flatMap((b) =>
-    b.requirements
-      .filter((r) => r.status === 'incomplete' || r.status === 'rejected')
-      .map((r) => ({ beneficiary: b, doc: r })),
-  )
 
   return (
     <MobileLayout title="Home">
@@ -43,7 +30,7 @@ export default function Dashboard() {
           <h2 className="text-xl font-bold text-ink">{user?.name ?? 'Welcome'}</h2>
         </div>
 
-        {/* Stat cards — use semantic token names for icon/value color */}
+        {/* Stat cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <StatCard label="Beneficiaries"  value={totals.beneficiaries}                                icon={Users}       color="text-brand-700" />
           <StatCard label="Approved"       value={totals.approved}                                     icon={CheckCircle} color="text-success" />

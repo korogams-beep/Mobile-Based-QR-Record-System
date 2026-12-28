@@ -6,7 +6,6 @@ import Button from '../../Components/ui/Button'
 import Toast from '../../Components/ui/Toast'
 import StatusBadge from '../../Components/StatusBadge'
 import { ChevronRight, AlertCircle, Search, CheckCircle, XCircle, ThumbsUp } from 'lucide-react'
-import { AlertCircle as AlertIcon } from 'lucide-react'
 
 export default function ReviewQueue({ queue = [] }) {
   const [search, setSearch] = useState('')
@@ -15,13 +14,13 @@ export default function ReviewQueue({ queue = [] }) {
     b.requirements.some((r) => r.status === 'pending' || r.status === 'incomplete'),
   )
 
-  const queue = search
+  const filtered = search
     ? allQueue.filter((b) => b.full_name.toLowerCase().includes(search.toLowerCase()))
     : allQueue
 
   // Desktop master-detail: track selected beneficiary id
-  const [selectedId, setSelectedId] = useState(queue[0]?.id ?? null)
-  const selected = queue.find((b) => b.id === selectedId) ?? null
+  const [selectedId, setSelectedId] = useState(filtered[0]?.id ?? null)
+  const selected = filtered.find((b) => b.id === selectedId) ?? null
 
   return (
     <MobileLayout title="Review Queue">
@@ -50,12 +49,12 @@ export default function ReviewQueue({ queue = [] }) {
             />
           </div>
 
-          {queue.length === 0 ? (
+          {filtered.length === 0 ? (
             <Card className="p-6 text-center text-sm text-ink-2">
               All documents reviewed. No pending items.
             </Card>
           ) : (
-            queue.map((b) => {
+            filtered.map((b) => {
               const pendingCount = b.requirements.filter(
                 (r) => r.status === 'pending' || r.status === 'incomplete',
               ).length
@@ -137,6 +136,7 @@ function ReviewDetailPanel({ beneficiary }) {
   const [remarks, setRemarks] = useState(
     Object.fromEntries(beneficiary.requirements.map((r) => [r.id, r.remarks ?? ''])),
   )
+  const [toast, setToast] = useState(null)
 
   function decide(doc, decision) {
     router.post(
@@ -176,10 +176,10 @@ function ReviewDetailPanel({ beneficiary }) {
             {/* File preview */}
             <div className="w-full h-28 rounded-xl bg-surface border border-dashed border-border flex items-center justify-center overflow-hidden">
               {doc.file_url ? (
-                doc.is_pdf ? (
+                (doc.is_pdf || doc.is_docx) ? (
                   <a href={doc.file_url} target="_blank" rel="noreferrer"
                     className="text-xs text-brand-700 underline px-3 text-center">
-                    View PDF
+                    {doc.is_docx ? 'View DOCX' : 'View PDF'}
                   </a>
                 ) : (
                   <img src={doc.file_url} alt="Uploaded document" className="h-full w-full object-cover rounded-xl" />
@@ -198,7 +198,7 @@ function ReviewDetailPanel({ beneficiary }) {
             <div className="flex gap-2">
               {[
                 { decision: 'verify',     label: 'Verify',     activeClass: 'bg-success-bg text-success border-success/30',     inactiveClass: 'hover:border-success/50 hover:bg-success-bg/50',   Icon: CheckCircle },
-                { decision: 'incomplete', label: 'Incomplete', activeClass: 'bg-warning-bg text-warning border-warning/30',     inactiveClass: 'hover:border-warning/50 hover:bg-warning-bg/50',   Icon: AlertIcon },
+                { decision: 'incomplete', label: 'Incomplete', activeClass: 'bg-warning-bg text-warning border-warning/30',     inactiveClass: 'hover:border-warning/50 hover:bg-warning-bg/50',   Icon: AlertCircle },
                 { decision: 'reject',     label: 'Reject',     activeClass: 'bg-danger-bg text-danger border-danger/30',       inactiveClass: 'hover:border-danger/50 hover:bg-danger-bg/50',     Icon: XCircle },
               ].map(({ decision, label, activeClass, inactiveClass, Icon }) => {
                 const statusMap = { verify: 'verified', incomplete: 'incomplete', reject: 'rejected' }

@@ -18,8 +18,11 @@ export default function ReviewShow({ beneficiary }) {
   const [remarks, setRemarks] = useState(
     Object.fromEntries(beneficiary.requirements.map((r) => [r.id, r.remarks ?? ''])),
   )
+  // Track which doc id the last decide action targeted so we can show its error
+  const [activeDocId, setActiveDocId] = useState(null)
 
   function decide(doc, decision) {
+    setActiveDocId(doc.id)
     router.post(
       `/admin/requirements/${doc.id}/${decision}`,
       { remarks: remarks[doc.id] ?? '' },
@@ -60,10 +63,10 @@ export default function ReviewShow({ beneficiary }) {
             {/* Real file preview */}
             <div className="w-full h-28 rounded-xl bg-surface border border-dashed border-border flex items-center justify-center overflow-hidden">
               {doc.file_url ? (
-                doc.is_pdf ? (
+                (doc.is_pdf || doc.is_docx) ? (
                   <a href={doc.file_url} target="_blank" rel="noreferrer"
                     className="text-xs text-brand-700 underline px-3 text-center">
-                    View PDF
+                    {doc.is_docx ? 'View DOCX' : 'View PDF'}
                   </a>
                 ) : (
                   <img src={doc.file_url} alt="Uploaded document" className="h-full w-full object-cover rounded-xl" />
@@ -80,7 +83,7 @@ export default function ReviewShow({ beneficiary }) {
               value={remarks[doc.id]}
               onChange={(e) => setRemarks((prev) => ({ ...prev, [doc.id]: e.target.value }))}
             />
-            {errors.remarks && (
+            {errors.remarks && activeDocId === doc.id && (
               <p className="text-xs text-danger">{errors.remarks}</p>
             )}
 

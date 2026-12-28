@@ -1,9 +1,14 @@
 <?php
 
+use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BeneficiaryController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MonitoringController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RequirementController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\StaffController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -20,7 +25,7 @@ Route::middleware('role:staff,admin')->group(function () {
     Route::get('/password', [AuthController::class, 'showChangePassword']);
     Route::post('/password', [AuthController::class, 'changePassword']);
 
-    Route::get('/', fn () => Inertia::render('Dashboard'));
+    Route::get('/', DashboardController::class);
 
     // Beneficiaries — /create must be above /{beneficiary} to avoid "create" matching as an id
     Route::get('/beneficiaries',         [BeneficiaryController::class, 'index']);
@@ -33,10 +38,10 @@ Route::middleware('role:staff,admin')->group(function () {
     Route::post('/beneficiaries/{beneficiary}/requirements', [RequirementController::class, 'store']);
     Route::get('/requirements/{requirement}/file',           [RequirementController::class, 'file']);
 
-    Route::get('/beneficiaries/{id}/assistance/create', fn ($id) => Inertia::render('Monitoring/LogAssistance', ['id' => $id]))->whereNumber('id');
-
-    Route::get('/scan', fn () => Inertia::render('Monitoring/Scan'));
-    Route::get('/lookup/{token}', fn ($token) => Inertia::render('Monitoring/Result', ['token' => $token]));
+    Route::get('/scan', fn () => Inertia::render('Monitoring/Scan'))->name('scan');
+    Route::get('/lookup/{token}',                       [MonitoringController::class, 'lookup'])->name('lookup');
+    Route::get('/beneficiaries/{beneficiary}/assistance/create', [MonitoringController::class, 'create'])->name('assistance.create');
+    Route::post('/assistance',                          [MonitoringController::class, 'store'])->name('assistance.store');
 });
 
 // ── Administrator only ────────────────────────────────────────────────────────
@@ -47,10 +52,9 @@ Route::middleware('role:admin')->prefix('admin')->group(function () {
         ->whereIn('decision', ['verify', 'incomplete', 'reject']);
     Route::post('/beneficiaries/{beneficiary}/approve', [ReviewController::class, 'approve']);
 
-    Route::get('/analytics',    fn () => Inertia::render('Admin/Analytics'));
+    Route::get('/analytics',    [AnalyticsController::class, 'index'])->name('analytics');
     Route::get('/reports',      fn () => Inertia::render('Admin/Reports'));
-    Route::get('/staff',        fn () => Inertia::render('Admin/StaffIndex'));
-    Route::get('/staff/create', fn () => Inertia::render('Admin/StaffForm'));
-    Route::get('/staff/{id}/edit', fn ($id) => Inertia::render('Admin/StaffForm', ['id' => $id]))->whereNumber('id');
-    Route::get('/assistance',   fn () => Inertia::render('Admin/AssistanceLog'));
+    Route::get('/reports/export', [ReportController::class, 'export'])->name('reports.export');
+    Route::resource('staff', StaffController::class)->only('index', 'create', 'store', 'edit', 'update');
+    Route::get('/assistance',   [AnalyticsController::class, 'assistanceLog'])->name('assistance.log');
 });

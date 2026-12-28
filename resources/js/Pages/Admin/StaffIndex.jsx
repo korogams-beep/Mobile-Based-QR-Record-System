@@ -2,10 +2,8 @@ import { Link } from '@inertiajs/react'
 import MobileLayout from '../../Layouts/MobileLayout'
 import Card from '../../Components/ui/Card'
 import Button from '../../Components/ui/Button'
-import { staffAccounts } from '../../data/mock'
 import { CheckCircle, ShieldAlert, ChevronRight, UserPlus, Users } from 'lucide-react'
 
-// Status badge config: use bg/text token pairs — never a solid dark block
 const statusConfig = {
   active: {
     label: 'Active',
@@ -19,14 +17,13 @@ const statusConfig = {
   },
 }
 
-export default function StaffIndex() {
+export default function StaffIndex({ staffAccounts = [] }) {
   const activeCount = staffAccounts.filter((s) => s.status === 'active').length
 
   return (
     <MobileLayout title="Staff Accounts" showBack backHref="/">
       <div className="py-4 flex flex-col gap-4">
 
-        {/* Summary line */}
         <p className="text-sm text-ink-2">
           {staffAccounts.length} account{staffAccounts.length !== 1 ? 's' : ''} · {activeCount} active
         </p>
@@ -39,9 +36,9 @@ export default function StaffIndex() {
         ) : (
           <div className="flex flex-col gap-2">
             {staffAccounts.map((staff) => {
-              const badge   = statusConfig[staff.status] ?? statusConfig.active
+              const badge    = statusConfig[staff.status] ?? statusConfig.active
               const BadgeIcon = badge.icon
-              const initial = staff.name.trim().charAt(0).toUpperCase()
+              const initial  = staff.name.trim().charAt(0).toUpperCase()
 
               return (
                 <Link

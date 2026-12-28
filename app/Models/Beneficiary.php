@@ -87,8 +87,9 @@ class Beneficiary extends Model
                 'type'     => $r->type,
                 'status'   => $r->status,
                 'remarks'  => $r->remarks,
-                'file_url' => $r->file_path ? "/requirements/{$r->id}/file" : null,
+                'file_url' => $r->file_path ? \Illuminate\Support\Facades\Storage::disk('public')->url($r->file_path) : null,
                 'is_pdf'   => str_ends_with((string) $r->file_path, '.pdf'),
+                'is_docx'  => str_ends_with((string) $r->file_path, '.docx'),
             ])->values()->all(),
             'assistance_logs' => $this->assistanceLogs->map(fn ($l) => [
                 'id'      => $l->id,

@@ -2,8 +2,6 @@ import { Link } from '@inertiajs/react'
 import MobileLayout from '../../Layouts/MobileLayout'
 import Card from '../../Components/ui/Card'
 import Button from '../../Components/ui/Button'
-import StatusBadge from '../../Components/StatusBadge'
-import { getScanResult } from '../../data/mock'
 import { CheckCircle, AlertTriangle, Calendar, MapPin, Phone, Briefcase, History } from 'lucide-react'
 
 const reasonLabels = {
@@ -11,9 +9,7 @@ const reasonLabels = {
   repeat_claim:            'This beneficiary has reached the maximum claims for this year.',
 }
 
-export default function Result({ token }) {
-  const result = getScanResult(token)
-
+export default function Result({ result }) {
   if (!result) {
     return (
       <MobileLayout title="Scan Result" showBack backHref="/scan">
@@ -39,7 +35,7 @@ export default function Result({ token }) {
     <MobileLayout title="Scan Result" showBack backHref="/scan">
       <div className="py-4 flex flex-col gap-4">
 
-        {/* Eligibility banner — soft backgrounds, never raw crimson fill */}
+        {/* Eligibility banner */}
         <div
           className={`p-5 rounded-2xl flex flex-col items-center gap-2 border ${
             eligible
