@@ -9,7 +9,7 @@ import { QrCode, Zap, AlertCircle } from 'lucide-react'
 
 // ─── Dev flag ─────────────────────────────────────────────────────────────────
 // Set to false before the final demo to hide the simulate buttons.
-const SHOW_SIMULATE = true
+const SHOW_SIMULATE = false
 
 const SIMULATE_TOKENS = [
   { label: 'Eligible — Maria Santos',              token: 'tok-maria-santos-aabbcc' },
@@ -77,13 +77,6 @@ export default function Scan() {
               {!scanning ? (
                 <div className="flex flex-col gap-2">
                   <Button size="lg" onClick={handleOpenCamera}>Open Camera</Button>
-                  <button
-                    type="button"
-                    onClick={() => setCameraBlocked(true)}
-                    className="text-xs text-ink-2 hover:text-brand-700 underline py-1"
-                  >
-                    Preview camera-blocked state
-                  </button>
                 </div>
               ) : (
                 /* Square scanner capped at 420px */
