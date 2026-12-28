@@ -38,6 +38,8 @@ The Administrator inherits everything Field Staff can do (the hollow triangle ar
 | Approve Beneficiary | No | Yes |
 | View Data Analysis | No | Yes |
 | Export CSV / PDF Report | No | Yes |
+| Manage Staff Accounts | No | Yes |
+| View Assistance Log | No | Yes |
 
 ### How the LGU / Auditor gets the report
 
@@ -50,7 +52,7 @@ If your group later wants the Auditor to log in, add an `auditor` role to the pe
 | Role | Bottom tabs |
 |------|-------------|
 | Field Staff | Home, People, Scan |
-| Administrator | Home, People, Scan, Review, Analytics |
+| Administrator | Home, People, Scan, Review, Analytics (the menu also has Assistance Log and Staff Accounts) |
 
 Export is a button on the Analytics page, since the diagram shows Export as an extension of View Data Analysis. It does not need its own tab.
 
@@ -79,6 +81,8 @@ export const PERMISSIONS = {
   'reviews.manage':        ['admin'],
   'analytics.view':        ['admin'],
   'reports.export':        ['admin'],
+  'staff.manage':          ['admin'],
+  'assistance.view':       ['admin'],
 }
 
 export function useAuth() {
@@ -358,7 +362,7 @@ Open `http://127.0.0.1:8000/login` and test each role. Then try typing the block
 
 ## 3. Part 2: Make It Real in the Backend Phase
 
-Do this when you start the database work. Because of how we built Part 1, most of it is a small swap.
+Do this when you start the database work. Backend-guide.md has the full, current code and takes priority over the snippets here. Because of how we built Part 1, most of it is a small swap.
 
 1. **Add the role to the users table.** In the users migration, add `role` as a string or enum with values `admin` and `staff`. Default to `staff`. This matches the `users` table in SPEC.md.
 2. **Seed two accounts**, one per role, with dummy emails and hashed passwords.

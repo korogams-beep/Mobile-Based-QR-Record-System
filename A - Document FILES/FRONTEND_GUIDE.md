@@ -32,7 +32,7 @@ Inertia does not care if the screen is a phone or a desktop. It only moves data 
 
 ### Step 0. Install the tools
 
-You need: PHP 8.2 or newer, Composer, Node.js 20 or newer, and Git. Check with:
+You need: PHP 8.4.1 or newer, Composer, Node.js 20 or newer, and Git. Check with:
 
 ```bash
 php -v
@@ -317,6 +317,8 @@ A service worker for caching can wait until Phase 4.
 ---
 
 ## Part C. Backend Roadmap (later, short version)
+
+The frontend is now built. For the backend, follow Backend-guide.md and Fix-guide.md. This list is only a summary.
 
 Do these after the frontend is approved.
 

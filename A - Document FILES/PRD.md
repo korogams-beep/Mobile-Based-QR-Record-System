@@ -4,7 +4,7 @@
 **Group Leader:** Cansoncillo, Zyrel James B.
 **Lead Programmer:** Gamalo, Brent Harold R.
 **Course:** Software Engineering 1, College of Computing Studies, University of Cabuyao
-**Status:** Draft v1.0
+**Status:** Draft v1.1 (adds Staff Accounts and Assistance Log)
 **Sources:** Concept Paper, Use Case Diagram (Fig. 1), Activity Diagram (Fig. 2), Sequence Diagram (Fig. 3)
 
 ---
@@ -65,6 +65,7 @@ Each feature lists acceptance criteria so we know when it is done.
 ### F1. Authenticate User
 *As a user, I log in so I only see what my role allows.*
 - Login with email and password.
+- Disabled accounts cannot log in. New staff change their temporary password at first login.
 - Two roles: Administrator and Field Staff / Encoder.
 - Admin-only pages are blocked for Field Staff.
 - Logout is always reachable.
@@ -121,6 +122,16 @@ Each feature lists acceptance criteria so we know when it is done.
 ### F9. Export CSV / PDF Report (extends View Data Analysis)
 *As an Administrator, I export reports for the LGU or Auditor.*
 - Export the current report as CSV or PDF.
+
+### F10. Manage Staff Accounts
+*As an Administrator, I control who can use the system.*
+- Add and edit accounts, set the role, and disable or re-enable them.
+- An administrator cannot disable or demote their own account.
+
+### F11. View Assistance Log
+*As an Administrator, I see releases and blocked scans.*
+- Lists each release and each blocked scan, with who did it and when.
+- Filter by All, Released, or Repeat claim.
 
 ## 6. Main User Flow
 
@@ -185,7 +196,7 @@ For a pilot with sample data:
 
 ## 12. Open Questions (need a group decision)
 
-1. **What is the "maximum claims per year"?** One claim per program per year, or a different number?
+1. **What is the "maximum claims per year"?** The app currently uses TUPAD 1, SLP 2, Kabuhayan 1 per calendar year. Confirm these.
 2. **Who triggers "notify Field Staff"?** We assume an in-app notice or badge, not SMS or email.
 3. **Does Field Staff see only their own encoded records, or all records?** We assume all records in their office.
 4. **How is the QR given to the beneficiary?** Printed card, or shown on screen? We assume both are supported.

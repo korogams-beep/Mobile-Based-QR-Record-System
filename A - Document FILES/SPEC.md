@@ -2,7 +2,7 @@
 
 **Project:** Mobile-Based Record Management System with QR Code and Data Analysis
 **Companion doc:** PRD.md
-**Status:** Draft v1.0
+**Status:** Draft v1.1 (matches the built screens)
 
 This spec says how we build what the PRD describes. The frontend is built first with dummy data. The backend follows.
 
@@ -14,7 +14,7 @@ The Activity Diagram labels the System lane as "Laravel + React + Inertia", so w
 
 | Layer | Choice | Why |
 |-------|--------|-----|
-| Backend | Laravel (PHP) | Routing, auth, validation, database in one place |
+| Backend | Laravel 13 (PHP 8.4.1+) | Routing, auth, validation, database in one place |
 | Bridge | Inertia.js | Lets Laravel send pages straight to React with no separate API |
 | Frontend | React (plain JavaScript, `.jsx` files) | Matches the Inertia setup and our JavaScript requirement |
 | Styling | Tailwind CSS | Fast mobile-first layouts |
@@ -116,6 +116,10 @@ resources/
 | GET | `/admin/reviews/{id}` | `Admin/ReviewShow` | Admin | Review one beneficiary |
 | GET | `/admin/analytics` | `Admin/Analytics` | Admin | View Data Analysis |
 | GET | `/admin/reports` | `Admin/Reports` | Admin | Export CSV or PDF |
+| GET | `/admin/assistance` | `Admin/AssistanceLog` | Admin | Releases and blocked scans |
+| GET | `/admin/staff` | `Admin/StaffIndex` | Admin | Staff accounts |
+| GET | `/admin/staff/create`, `/admin/staff/{id}/edit` | `Admin/StaffForm` | Admin | Add or edit account |
+| GET | `/password` | `Auth/ChangePassword` | Staff, Admin | First-login password change |
 
 ### 5.2 Action routes (backend phase)
 
@@ -129,7 +133,10 @@ resources/
 | POST | `/admin/requirements/{id}/reject` | Mark Rejected with remarks |
 | POST | `/admin/beneficiaries/{id}/approve` | Approve and generate QR token |
 | POST | `/assistance` | Log assistance (matches `POST /assistance` in the Sequence Diagram) |
-| GET | `/admin/reports/export?type=csv\|pdf` | Download report |
+| GET | `/admin/reports/export?type=...&format=csv\|pdf` | Download report |
+| POST | `/password` | Save new password |
+| POST, PUT | `/admin/staff`, `/admin/staff/{id}` | Create or update account |
+| GET | `/requirements/{id}/file` | View an uploaded document (logged in only) |
 
 ## 6. Page Props (what each page expects)
 
@@ -166,7 +173,7 @@ These shapes are the contract between frontend and backend. In the frontend phas
 ## 7. Data Model (backend phase)
 
 **users**
-`id, name, email, password, role ('admin' | 'staff'), timestamps`
+`id, name, email, password, role ('admin' | 'staff'), status ('active' | 'disabled'), must_change_password, timestamps`
 
 **beneficiaries**
 `id, full_name, birthdate, sex, barangay_id, contact_number, program_id, livelihood_type, status ('pending' | 'approved' | 'rejected'), qr_token (unique, nullable), encoded_by (user id), approved_by (user id, nullable), approved_at, timestamps`
@@ -176,6 +183,9 @@ These shapes are the contract between frontend and backend. In the frontend phas
 
 **assistance_logs**
 `id, beneficiary_id, program_id, released_on, type, amount, logged_by, timestamps`
+
+**blocked_scans**
+`id, beneficiary_id, user_id, reason, timestamps`
 
 **programs**
 `id, name, max_claims_per_year`
