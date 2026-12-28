@@ -5,11 +5,9 @@ import Button from '../../Components/ui/Button'
 import StatusBadge from '../../Components/StatusBadge'
 import DocumentTile from '../../Components/DocumentTile'
 import QrCard from '../../Components/QrCard'
-import { beneficiaries } from '../../data/mock'
 import { Calendar, MapPin, Phone, Briefcase, QrCode, FileText, History } from 'lucide-react'
 
-export default function BeneficiaryShow({ id }) {
-  const beneficiary = beneficiaries.find((b) => b.id === Number(id)) ?? beneficiaries[0]
+export default function BeneficiaryShow({ beneficiary }) {
   const {
     full_name, birthdate, sex, barangay, contact_number,
     program, livelihood_type, status, qr_token, requirements, assistance_logs,

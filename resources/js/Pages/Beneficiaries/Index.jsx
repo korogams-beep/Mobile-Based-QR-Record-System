@@ -3,15 +3,14 @@ import { Link } from '@inertiajs/react'
 import MobileLayout from '../../Layouts/MobileLayout'
 import BeneficiaryCard from '../../Components/BeneficiaryCard'
 import Button from '../../Components/ui/Button'
-import { beneficiaries, barangays } from '../../data/mock'
 import { Search, UserPlus, Users } from 'lucide-react'
 
 const statuses = ['all', 'pending', 'approved', 'rejected']
 
-export default function BeneficiariesIndex() {
-  const [search, setSearch]       = useState('')
-  const [filter, setFilter]       = useState('all')
-  const [barangay, setBarangay]   = useState('')
+export default function BeneficiariesIndex({ beneficiaries = [], barangays = [] }) {
+  const [search, setSearch]     = useState('')
+  const [filter, setFilter]     = useState('all')
+  const [barangay, setBarangay] = useState('')
 
   const filtered = beneficiaries.filter((b) => {
     const matchSearch =

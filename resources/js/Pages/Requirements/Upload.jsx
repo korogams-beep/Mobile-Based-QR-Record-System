@@ -1,19 +1,20 @@
 import { useState } from 'react'
+import { router } from '@inertiajs/react'
 import MobileLayout from '../../Layouts/MobileLayout'
 import DocumentTile from '../../Components/DocumentTile'
 import Button from '../../Components/ui/Button'
 import Toast from '../../Components/ui/Toast'
-import { beneficiaries } from '../../data/mock'
+import { Loader } from 'lucide-react'
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024
 
-export default function RequirementsUpload({ id }) {
-  const beneficiary = beneficiaries.find((b) => b.id === Number(id)) ?? beneficiaries[0]
-
-  const [previews, setPreviews]     = useState({})
-  const [fileNames, setFileNames]   = useState({})
-  const [errors, setErrors]         = useState({})
-  const [toast, setToast]           = useState(null)
+export default function RequirementsUpload({ beneficiary }) {
+  const [files, setFiles]       = useState({})
+  const [previews, setPreviews] = useState({})
+  const [fileNames, setFileNames] = useState({})
+  const [fileErrors, setFileErrors] = useState({})
+  const [submitting, setSubmitting] = useState(false)
+  const [toast, setToast]       = useState(null)
 
   function handleFileChange(docId) {
     return (e) => {
@@ -24,18 +25,22 @@ export default function RequirementsUpload({ id }) {
       const isPdf   = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
 
       if (!isImage && !isPdf) {
-        setErrors((prev) => ({ ...prev, [docId]: 'Unsupported file type. Use an image or PDF.' }))
+        setFileErrors((prev) => ({ ...prev, [docId]: 'Unsupported file type. Use an image or PDF.' }))
+        setFiles((prev) => { const n = { ...prev }; delete n[docId]; return n })
         setPreviews((prev) => { const n = { ...prev }; delete n[docId]; return n })
         e.target.value = ''
         return
       }
       if (file.size > MAX_FILE_BYTES) {
-        setErrors((prev) => ({ ...prev, [docId]: 'File is larger than 5 MB.' }))
+        setFileErrors((prev) => ({ ...prev, [docId]: 'File is larger than 5 MB.' }))
+        setFiles((prev) => { const n = { ...prev }; delete n[docId]; return n })
         setPreviews((prev) => { const n = { ...prev }; delete n[docId]; return n })
         e.target.value = ''
         return
       }
-      setErrors((prev) => { const n = { ...prev }; delete n[docId]; return n })
+
+      setFileErrors((prev) => { const n = { ...prev }; delete n[docId]; return n })
+      setFiles((prev) => ({ ...prev, [docId]: file }))
       setFileNames((prev) => ({ ...prev, [docId]: file.name }))
       setPreviews((prev) => ({ ...prev, [docId]: isPdf ? 'pdf' : URL.createObjectURL(file) }))
     }
@@ -43,16 +48,29 @@ export default function RequirementsUpload({ id }) {
 
   function handleSubmit(e) {
     e.preventDefault()
-    if (Object.keys(errors).length > 0) {
+
+    if (Object.keys(fileErrors).length > 0) {
       setToast({ message: 'Fix the highlighted file errors first.', type: 'error' })
       return
     }
-    if (Object.keys(previews).length === 0) {
+    if (Object.keys(files).length === 0) {
       setToast({ message: 'Select at least one document.', type: 'error' })
       return
     }
-    setToast({ message: 'Documents uploaded! Awaiting review.', type: 'success' })
-    setPreviews({}); setFileNames({})
+
+    setSubmitting(true)
+    router.post(
+      `/beneficiaries/${beneficiary.id}/requirements`,
+      { files },
+      {
+        forceFormData: true,
+        onSuccess: () => {
+          setFiles({}); setPreviews({}); setFileNames({})
+          setSubmitting(false)
+        },
+        onError: () => setSubmitting(false),
+      }
+    )
   }
 
   return (
@@ -63,7 +81,6 @@ export default function RequirementsUpload({ id }) {
           Max 5 MB per file.
         </p>
 
-        {/* 1 col phone, 2 col tablet, 3 col desktop — aspect-ratio preserved by DocumentTile */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
           {beneficiary.requirements.map((doc) => (
             <DocumentTile
@@ -71,15 +88,16 @@ export default function RequirementsUpload({ id }) {
               doc={doc}
               preview={previews[doc.id]}
               fileName={fileNames[doc.id]}
-              error={errors[doc.id]}
+              error={fileErrors[doc.id]}
               onFileChange={handleFileChange(doc.id)}
             />
           ))}
         </div>
 
         <div className="flex justify-end">
-          <Button type="submit" size="lg" className="w-full md:w-auto md:px-10">
-            Save Documents
+          <Button type="submit" size="lg" className="w-full md:w-auto md:px-10 gap-2" disabled={submitting}>
+            {submitting && <Loader size={16} className="animate-spin" aria-hidden="true" />}
+            {submitting ? 'Saving…' : 'Save Documents'}
           </Button>
         </div>
       </form>
