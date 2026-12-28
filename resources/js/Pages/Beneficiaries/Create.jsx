@@ -113,7 +113,7 @@ export default function BeneficiaryCreate() {
               onChange={set('birthdate')}
               onBlur={blur('birthdate')}
               error={errors.birthdate}
-              max={new Date().toISOString().split('T')[0]}
+              max={new Date().toLocaleDateString('en-CA')}
             />
 
             <Select

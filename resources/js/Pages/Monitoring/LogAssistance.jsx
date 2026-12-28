@@ -19,7 +19,7 @@ function validate(form, today) {
 
 export default function LogAssistance({ id }) {
   const beneficiary = beneficiaries.find((b) => b.id === Number(id)) ?? beneficiaries[0]
-  const today = new Date().toISOString().split('T')[0]
+  const today = new Date().toLocaleDateString('en-CA')
 
   const [form, setForm]     = useState({ program: beneficiary.program, date: today, type: '', amount: '' })
   const [errors, setErrors] = useState({})

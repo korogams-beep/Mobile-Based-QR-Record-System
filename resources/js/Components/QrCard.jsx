@@ -33,6 +33,7 @@ export default function QrCard({ token, name }) {
         />
       </div>
       <p className="text-sm font-semibold text-ink text-center">{name}</p>
+      <p className="text-xs font-mono text-ink-2 break-all text-center">{token}</p>
       <Button
         variant="ghost"
         size="sm"

@@ -67,7 +67,6 @@ export default function DocumentTile({ doc, preview, fileName, error, onFileChan
           <input
             type="file"
             accept="image/*,application/pdf"
-            capture="environment"
             className="sr-only"
             onChange={onFileChange}
           />

@@ -92,7 +92,7 @@ export default function ReviewQueue() {
         {/* Detail panel (desktop only) */}
         <div className="hidden lg:block lg:col-span-3">
           {selected ? (
-            <ReviewDetailPanel beneficiary={selected} />
+            <ReviewDetailPanel key={selected.id} beneficiary={selected} />
           ) : (
             <Card className="p-10 flex items-center justify-center text-sm text-ink-2">
               Select a beneficiary from the list.

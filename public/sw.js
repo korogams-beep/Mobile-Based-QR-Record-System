@@ -1,24 +1,23 @@
 // Service Worker — Livelihood QR PWA
-// Caches the app shell and static assets on install.
-// Serves cached assets offline. Never caches POST requests or Inertia navigation.
+// Only caches static build assets and icons.
+// Never caches Inertia page data, uploaded documents, or any authenticated response.
 
-const CACHE = 'livelihood-qr-v1'
+const CACHE = 'livelihood-qr-v2'
 
 const SHELL = [
-  '/',
   '/offline.html',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
 ]
 
-// Install: pre-cache shell
+// Install: pre-cache static shell only (no app pages)
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())
   )
 })
 
-// Activate: remove old caches
+// Activate: remove old caches (clears any private data cached by v1)
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
@@ -28,51 +27,37 @@ self.addEventListener('activate', (e) => {
 })
 
 // Fetch strategy:
-//   POST / non-GET  → always network (never cache form submissions)
-//   /build/*        → cache-first  (Vite hashed assets are immutable)
-//   Navigation      → network-first, fallback to / from cache, then offline.html
-//   Everything else → network-first, fallback to cache
+//   non-GET / cross-origin  → skip (browser handles normally)
+//   /build/* or /icons/*    → cache-first (Vite hashed assets are immutable)
+//   navigation              → network-only, fallback to offline.html
+//   everything else         → network-only, no caching (keeps private data off the device)
 self.addEventListener('fetch', (e) => {
   const { request } = e
   const url = new URL(request.url)
 
-  // Skip non-GET and cross-origin
-  if (request.method !== 'GET') return
-  if (url.origin !== self.location.origin) return
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return
 
-  // Vite build assets — immutable, cache-first
-  if (url.pathname.startsWith('/build/')) {
+  // Vite build assets and icons — immutable, safe to cache
+  if (url.pathname.startsWith('/build/') || url.pathname.startsWith('/icons/')) {
     e.respondWith(
-      caches.match(request).then((cached) => {
-        if (cached) return cached
-        return fetch(request).then((res) => {
-          const clone = res.clone()
-          caches.open(CACHE).then((c) => c.put(request, clone))
-          return res
-        })
-      })
+      caches.match(request).then((hit) => hit || fetch(request).then((res) => {
+        if (res.ok) {
+          const copy = res.clone()
+          caches.open(CACHE).then((c) => c.put(request, copy))
+        }
+        return res
+      }))
     )
     return
   }
 
-  // Navigation — network-first, fallback to offline page
+  // Navigation — network-only, fallback to offline page
   if (request.mode === 'navigate') {
     e.respondWith(
-      fetch(request).catch(() =>
-        caches.match('/offline.html').then((r) => r || caches.match('/'))
-      )
+      fetch(request).catch(() => caches.match('/offline.html'))
     )
     return
   }
 
-  // Everything else — network-first, fallback to cache
-  e.respondWith(
-    fetch(request)
-      .then((res) => {
-        const clone = res.clone()
-        caches.open(CACHE).then((c) => c.put(request, clone))
-        return res
-      })
-      .catch(() => caches.match(request))
-  )
+  // Everything else (Inertia data, documents, API) — network-only, never cached
 })
