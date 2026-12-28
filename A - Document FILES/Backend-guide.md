@@ -1,7 +1,7 @@
 # Backend Guide: Livelihood QR (Phase 2 and 3)
 
 Based on PRD.md, SPEC.md, ROLE_ACCESS_GUIDE.md and the current frontend code.
-Stack: Laravel 13, **PHP 8.4.1+**, Inertia 3, React 19, MySQL.
+Stack: Laravel 13, **PHP 8.4.1+**, Inertia 3, React 19, SQLite (default — switch to MySQL only if a rubric or host requires it).
 
 Read with **Fix-guide.md**, which covers the problems found in the current code.
 
@@ -34,19 +34,18 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Create a MySQL database named `livelihood_qr`, then edit `.env`:
+The SQLite database file lives at `database/database.sqlite` and is already created by Laravel's default setup. No server install needed.
+
+Edit `.env` to confirm:
 
 ```env
 APP_NAME="Livelihood QR"
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=livelihood_qr
-DB_USERNAME=root
-DB_PASSWORD=
+DB_CONNECTION=sqlite
 ```
 
-In `config/app.php`:
+> **MySQL note (historical):** earlier drafts of this guide used MySQL. For this single-office pilot, SQLite is simpler and requires nothing extra. If your rubric or deployment host explicitly requires MySQL, uncomment the MySQL block in `.env`, create a database named `livelihood_qr`, and the migrations will work without changes.
+
+In `config/app.php` (already set):
 
 ```php
 'timezone' => 'Asia/Manila',
@@ -801,7 +800,7 @@ In `StaffForm.jsx`, take `staff = null` as the prop, then `post('/admin/staff')`
 
 ## 9. Dashboard, analytics, assistance log
 
-Put the shared numbers in `app/Services/AnalyticsService.php`. Grouping in PHP keeps it working on both MySQL and the SQLite test database, which is fine at this scale.
+Put the shared numbers in `app/Services/AnalyticsService.php`. Grouping in PHP keeps it working on both SQLite and MySQL, which is fine at this scale.
 
 ```php
 public function metrics(array $filters = []): array

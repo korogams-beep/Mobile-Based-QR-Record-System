@@ -322,7 +322,7 @@ The frontend is now built. For the backend, follow Backend-guide.md and Fix-guid
 
 Do these after the frontend is approved.
 
-1. Set up MySQL in `.env`. Create migrations and models from SPEC.md section 7.
+1. Set up SQLite in `.env` (`DB_CONNECTION=sqlite`). Create migrations and models from SPEC.md section 7.
 2. Add seeders: barangays, programs, one admin, one staff, dummy beneficiaries.
 3. Add login with roles and a `role` middleware (see ROLE_ACCESS_GUIDE.md, Part 2). Share the user through `HandleInertiaRequests`.
 4. Replace mock data with real props in each controller, one page at a time.

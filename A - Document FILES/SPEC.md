@@ -20,7 +20,7 @@ The Activity Diagram labels the System lane as "Laravel + React + Inertia", so w
 | Styling | Tailwind CSS | Fast mobile-first layouts |
 | Delivery | Mobile-first web app, installable as a PWA | Works on any phone with no app store. Decided by the group |
 | Build tool | Vite | Comes with Laravel |
-| Database | MySQL | Familiar to the team |
+| Database | SQLite (default) | Zero-config, ships with PHP, works for a single-office pilot. Switch to MySQL only if a rubric or host requires it |
 | Charts | Recharts | Simple React charts |
 | QR display | `qrcode.react` | Draws a QR from a token |
 | QR scanning | `html5-qrcode` | Reads QR through the phone camera in the browser |
@@ -45,7 +45,7 @@ Phone browser  ->  Laravel route  ->  Inertia::render('Scan/Index', props)  ->  
         |-- Controllers (Auth, Beneficiary, Requirement, Review, Monitoring, Analytics)
         |-- Services (QR token, Eligibility, Analytics)
         |-- Eloquent models
-[ MySQL ]
+[ SQLite ]
 ```
 
 The Sequence Diagram objects map like this:
@@ -54,7 +54,7 @@ The Sequence Diagram objects map like this:
 |----------------|-----------|
 | `:MobileUI` (boundary) | React pages and components |
 | `:MonitoringCtrl` (control) | `MonitoringController` |
-| `:Database` (entity) | Eloquent models and MySQL |
+| `:Database` (entity) | Eloquent models and SQLite |
 | `:AnalyticsSvc` (control) | `AnalyticsService` |
 
 ## 4. Folder Structure
@@ -324,7 +324,7 @@ CSV and PDF export reuse the same data and include a header with date generated.
 
 ### Phase 2: Backend
 - Login works with two roles.
-- Registration saves to MySQL and starts as Pending.
+- Registration saves to SQLite and starts as Pending.
 - Uploads save and show on the profile.
 - Admin can verify, reject, and approve. Approval creates the QR token.
 - Lookup by token returns the right profile.
