@@ -1,18 +1,17 @@
 import { useState } from 'react'
-import { Link } from '@inertiajs/react'
+import { Link, router } from '@inertiajs/react'
 import MobileLayout from '../../Layouts/MobileLayout'
 import Card from '../../Components/ui/Card'
 import Button from '../../Components/ui/Button'
 import Toast from '../../Components/ui/Toast'
 import StatusBadge from '../../Components/StatusBadge'
-import { beneficiaries } from '../../data/mock'
 import { ChevronRight, AlertCircle, Search, CheckCircle, XCircle, ThumbsUp } from 'lucide-react'
 import { AlertCircle as AlertIcon } from 'lucide-react'
 
-export default function ReviewQueue() {
+export default function ReviewQueue({ queue = [] }) {
   const [search, setSearch] = useState('')
 
-  const allQueue = beneficiaries.filter((b) =>
+  const allQueue = queue.filter((b) =>
     b.requirements.some((r) => r.status === 'pending' || r.status === 'incomplete'),
   )
 
@@ -135,28 +134,24 @@ const typeLabels = {
 
 // ── Inline detail panel (desktop only) ────────────────────────────────────────
 function ReviewDetailPanel({ beneficiary }) {
-  const [docStatuses, setDocStatuses] = useState(
-    Object.fromEntries(beneficiary.requirements.map((r) => [r.id, r.status])),
-  )
   const [remarks, setRemarks] = useState(
     Object.fromEntries(beneficiary.requirements.map((r) => [r.id, r.remarks ?? ''])),
   )
-  const [toast, setToast] = useState(null)
 
-  function setDocStatus(docId, status) {
-    setDocStatuses((prev) => ({ ...prev, [docId]: status }))
-    setToast({ message: 'Document status saved.', type: 'success' })
+  function decide(doc, decision) {
+    router.post(
+      `/admin/requirements/${doc.id}/${decision}`,
+      { remarks: remarks[doc.id] ?? '' },
+      { preserveScroll: true },
+    )
   }
-
-  const notVerifiedCount = beneficiary.requirements.filter(
-    (r) => docStatuses[r.id] !== 'verified',
-  ).length
-  const canApprove = notVerifiedCount === 0
 
   function handleApprove() {
-    if (!canApprove) return
-    setToast({ message: 'Beneficiary approved! QR code generated.', type: 'success' })
+    router.post(`/admin/beneficiaries/${beneficiary.id}/approve`, {}, { preserveScroll: true })
   }
+
+  const notVerifiedCount = beneficiary.requirements.filter((r) => r.status !== 'verified').length
+  const canApprove = notVerifiedCount === 0
 
   return (
     <div className="flex flex-col gap-4">
@@ -171,16 +166,27 @@ function ReviewDetailPanel({ beneficiary }) {
 
       {/* Documents */}
       {beneficiary.requirements.map((doc) => {
-        const currentStatus = docStatuses[doc.id]
+        const currentStatus = doc.status
         return (
           <Card key={doc.id} className="p-4 flex flex-col gap-3">
             <div className="flex items-center justify-between">
               <span className="font-semibold text-sm text-ink">{typeLabels[doc.type]}</span>
               <StatusBadge status={currentStatus} type="document" size="md" />
             </div>
-            {/* Document preview placeholder */}
-            <div className="w-full h-28 rounded-xl bg-surface border border-dashed border-border flex items-center justify-center text-xs text-ink-2">
-              Document preview (not available in demo)
+            {/* File preview */}
+            <div className="w-full h-28 rounded-xl bg-surface border border-dashed border-border flex items-center justify-center overflow-hidden">
+              {doc.file_url ? (
+                doc.is_pdf ? (
+                  <a href={doc.file_url} target="_blank" rel="noreferrer"
+                    className="text-xs text-brand-700 underline px-3 text-center">
+                    View PDF
+                  </a>
+                ) : (
+                  <img src={doc.file_url} alt="Uploaded document" className="h-full w-full object-cover rounded-xl" />
+                )
+              ) : (
+                <span className="text-xs text-ink-2">No file uploaded yet</span>
+              )}
             </div>
             <textarea
               className="w-full border border-border rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 hover:border-brand-500 resize-none transition-colors duration-150 text-ink placeholder:text-ink-3"
@@ -189,41 +195,27 @@ function ReviewDetailPanel({ beneficiary }) {
               value={remarks[doc.id]}
               onChange={(e) => setRemarks((prev) => ({ ...prev, [doc.id]: e.target.value }))}
             />
-            {/* Action buttons — tinted background shows active outcome at a glance */}
             <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => setDocStatus(doc.id, 'verified')}
-                className={`flex-1 flex items-center justify-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold transition-colors min-h-[44px] border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-1 ${
-                  currentStatus === 'verified'
-                    ? 'bg-success-bg text-success border-success/30'
-                    : 'bg-white text-ink-2 border-border hover:border-success/50 hover:bg-success-bg/50'
-                }`}
-              >
-                <CheckCircle size={14} aria-hidden="true" /> Verify
-              </button>
-              <button
-                type="button"
-                onClick={() => setDocStatus(doc.id, 'incomplete')}
-                className={`flex-1 flex items-center justify-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold transition-colors min-h-[44px] border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-1 ${
-                  currentStatus === 'incomplete'
-                    ? 'bg-warning-bg text-warning border-warning/30'
-                    : 'bg-white text-ink-2 border-border hover:border-warning/50 hover:bg-warning-bg/50'
-                }`}
-              >
-                <AlertIcon size={14} aria-hidden="true" /> Incomplete
-              </button>
-              <button
-                type="button"
-                onClick={() => setDocStatus(doc.id, 'rejected')}
-                className={`flex-1 flex items-center justify-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold transition-colors min-h-[44px] border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-1 ${
-                  currentStatus === 'rejected'
-                    ? 'bg-danger-bg text-danger border-danger/30'
-                    : 'bg-white text-ink-2 border-border hover:border-danger/50 hover:bg-danger-bg/50'
-                }`}
-              >
-                <XCircle size={14} aria-hidden="true" /> Reject
-              </button>
+              {[
+                { decision: 'verify',     label: 'Verify',     activeClass: 'bg-success-bg text-success border-success/30',     inactiveClass: 'hover:border-success/50 hover:bg-success-bg/50',   Icon: CheckCircle },
+                { decision: 'incomplete', label: 'Incomplete', activeClass: 'bg-warning-bg text-warning border-warning/30',     inactiveClass: 'hover:border-warning/50 hover:bg-warning-bg/50',   Icon: AlertIcon },
+                { decision: 'reject',     label: 'Reject',     activeClass: 'bg-danger-bg text-danger border-danger/30',       inactiveClass: 'hover:border-danger/50 hover:bg-danger-bg/50',     Icon: XCircle },
+              ].map(({ decision, label, activeClass, inactiveClass, Icon }) => {
+                const statusMap = { verify: 'verified', incomplete: 'incomplete', reject: 'rejected' }
+                const isActive = currentStatus === statusMap[decision]
+                return (
+                  <button
+                    key={decision}
+                    type="button"
+                    onClick={() => decide(doc, decision)}
+                    className={`flex-1 flex items-center justify-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold transition-colors min-h-[44px] border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-1 ${
+                      isActive ? activeClass : `bg-white text-ink-2 border-border ${inactiveClass}`
+                    }`}
+                  >
+                    <Icon size={14} aria-hidden="true" /> {label}
+                  </button>
+                )
+              })}
             </div>
           </Card>
         )

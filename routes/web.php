@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BeneficiaryController;
 use App\Http\Controllers\RequirementController;
+use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -39,13 +40,17 @@ Route::middleware('role:staff,admin')->group(function () {
 });
 
 // ── Administrator only ────────────────────────────────────────────────────────
-Route::middleware('role:admin')->group(function () {
-    Route::get('/admin/reviews',          fn () => Inertia::render('Admin/ReviewQueue'));
-    Route::get('/admin/reviews/{id}',     fn ($id) => Inertia::render('Admin/ReviewShow', ['id' => $id]))->whereNumber('id');
-    Route::get('/admin/analytics',        fn () => Inertia::render('Admin/Analytics'));
-    Route::get('/admin/reports',          fn () => Inertia::render('Admin/Reports'));
-    Route::get('/admin/staff',            fn () => Inertia::render('Admin/StaffIndex'));
-    Route::get('/admin/staff/create',     fn () => Inertia::render('Admin/StaffForm'));
-    Route::get('/admin/staff/{id}/edit',  fn ($id) => Inertia::render('Admin/StaffForm', ['id' => $id]))->whereNumber('id');
-    Route::get('/admin/assistance',       fn () => Inertia::render('Admin/AssistanceLog'));
+Route::middleware('role:admin')->prefix('admin')->group(function () {
+    Route::get('/reviews',                           [ReviewController::class, 'index']);
+    Route::get('/reviews/{beneficiary}',             [ReviewController::class, 'show']);
+    Route::post('/requirements/{requirement}/{decision}', [ReviewController::class, 'decide'])
+        ->whereIn('decision', ['verify', 'incomplete', 'reject']);
+    Route::post('/beneficiaries/{beneficiary}/approve', [ReviewController::class, 'approve']);
+
+    Route::get('/analytics',    fn () => Inertia::render('Admin/Analytics'));
+    Route::get('/reports',      fn () => Inertia::render('Admin/Reports'));
+    Route::get('/staff',        fn () => Inertia::render('Admin/StaffIndex'));
+    Route::get('/staff/create', fn () => Inertia::render('Admin/StaffForm'));
+    Route::get('/staff/{id}/edit', fn ($id) => Inertia::render('Admin/StaffForm', ['id' => $id]))->whereNumber('id');
+    Route::get('/assistance',   fn () => Inertia::render('Admin/AssistanceLog'));
 });
