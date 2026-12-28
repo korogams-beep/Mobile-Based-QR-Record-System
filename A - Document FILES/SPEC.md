@@ -244,15 +244,27 @@ Unique rule: no two beneficiaries with the same `full_name` and `birthdate`.
 - Inputs use the right keyboard type (`tel` for contact number, `date` for birthdate).
 - Status is shown with a label and an icon, not color alone.
 
-### Visual tokens (taken from our Activity Diagram colors)
+### Visual tokens (from `resources/css/app.css`)
 
 | Token | Value | Use |
 |-------|-------|-----|
-| `brand-dark` | `#0B4A2B` | Header, primary buttons |
-| `brand` | `#0E7A3E` | Accents, eligible state |
-| `gold` | `#C9A21B` | Admin features |
-| `danger` | `#D64545` | Warnings, rejected |
-| `surface` | `#F7F8F5` | Page background |
+| `brand-900` | `#4A0E14` | Top bar, sidebar background |
+| `brand-700` | `#8C1C28` | Primary buttons, links, active states |
+| `brand-500` | `#C13A45` | Small accents, chart highlights |
+| `brand-100` | `#F6E1E0` | Selected rows, subtle highlights |
+| `surface` | `#FAF8F6` | Page background |
+| `border` | `#E6DEDA` | Default borders |
+| `ink` | `#1F1A1A` | Primary text |
+| `ink-2` | `#5F5656` | Secondary text |
+| `ink-3` | `#9A908C` | Placeholder / disabled text |
+| `success` | `#1E7B4F` | Verified, eligible, approved |
+| `success-bg` | `#E6F2EB` | Success tint background |
+| `warning` | `#B45309` | Pending, admin accent |
+| `warning-bg` | `#FBEFD9` | Warning tint background |
+| `danger` | `#B3261E` | Rejected, repeat-claim warning |
+| `danger-bg` | `#FBE7E5` | Danger tint background |
+| `neutral` | `#5F5656` | Incomplete state |
+| `neutral-bg` | `#EEEAE7` | Neutral tint background |
 
 ## 11. Validation Rules
 

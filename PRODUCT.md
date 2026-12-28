@@ -43,8 +43,8 @@ The only livelihood management tool built specifically for LGU field distributio
 ## Brand Commitments
 
 - **Name:** Livelihood QR
-- **Palette (pinned):** dark #5C0F14 · base #9B1C23 · bright #C8323A · tint #FBE4E4 · gold #D9A441 · surface #FFF8F6 · ink #2A1215
-- **Semantic colors (pinned):** green = eligible/verified · dark crimson = warning/rejected · gold = pending/admin accent
+- **Palette (pinned):** brand-900 #4A0E14 · brand-700 #8C1C28 · brand-500 #C13A45 · brand-100 #F6E1E0 · surface #FAF8F6 · ink #1F1A1A · ink-2 #5F5656
+- **Semantic colors (pinned):** success #1E7B4F (verified/eligible) · danger #B3261E (rejected/warning) · warning #B45309 (pending/admin accent) · neutral #5F5656 (incomplete)
 - **Voice:** plain, direct, non-technical. Written for LGU staff, not developers.
 - **Icons:** lucide-react (consistent stroke weight throughout).
 
